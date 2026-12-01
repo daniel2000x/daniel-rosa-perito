@@ -9,7 +9,9 @@ import PericiaExplorer from './components/PericiaExplorer'
 import ServicosCarouselControls from './components/ServicosCarouselControls'
 import ComoFuncionaPericia from './components/ComoFuncionaPericia'
 import AssistenteForense from './components/AssistenteForense'
-import RadarNews, { RadarLink } from './components/RadarNews'
+import RadarNews from './components/RadarNews'
+import PremiumHeader from './components/PremiumHeader'
+import './Premium.css'
 
 import { estadosSemCadastro } from './data/pericias'
 import usePericias from './data/usePericias'
@@ -87,61 +89,7 @@ const maiorNumeroNomeacoes =
     <div className="site">
         <SiteMotion />
       
-      {/* CABEÇALHO */}
-      <header className="header">
-        <div className="container header-content">
-
-          <a href="#inicio" className="logo">
-            <div className="logo-icon">DR</div>
-
-            <div className="logo-text">
-              <strong>Daniel Rosa</strong>
-              <span>Perito Judicial em TI</span>
-            </div>
-          </a>
-
-         <nav className="menu">
-  <a href="#inicio">Início</a>
-
-  <a href="#explorar-pericia">
-  Explorar Perícia
-</a>
-
-
-
-<a href="#como-funciona">
-  Como Funciona
-</a>
-  <a href="#sobre">Sobre</a>
-
-  <a href="#atuacao">
-    Atuação
-  </a>
-
-  <a href="#cobertura">
-    Atuação Nacional
-  </a>
-
-</nav>
-
-<div className="dr-header-actions">
-
-  <RadarLink />
-
-  <a
-    href="https://wa.me/5579998657281?text=Olá%20Daniel,%20entrei%20em%20contato%20através%20do%20seu%20site."
-    target="_blank"
-    rel="noopener noreferrer"
-    className="button-secondary"
-  >
-    Entrar em contato
-  </a>
-
-</div>
-
-        </div>
-      </header>
-
+    <PremiumHeader />
 
       <main>
 

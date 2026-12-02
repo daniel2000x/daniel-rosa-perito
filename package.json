@@ -12,6 +12,7 @@
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
     "d3-geo": "^3.1.1",
+    "gsap": "^3.15.1",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-simple-maps": "^5.0.5"

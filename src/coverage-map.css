@@ -161,6 +161,21 @@
   gap: 12px;
 }
 
+.geo-panel-content #geoLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.geo-panel-content[data-status]:not([data-status='neutral']) #geoLabel::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border: 1px solid #9dc1d5;
+  border-radius: 50%;
+  background: var(--geo-status);
+}
+
 .geo-panel .geo-registration {
   padding: 6px 10px;
   border: 1px solid #5f758c;

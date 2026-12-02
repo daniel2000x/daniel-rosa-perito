@@ -1,4 +1,5 @@
 import './coverage-map.css'
+import { animateCard } from './card-motion'
 import mapUrl from './data/brasil-ufs.json?url'
 import { cityDecoys, initialAppointments, stateNames } from './data/coverage'
 import { estadosSemCadastro } from './data/pericias'
@@ -10,6 +11,7 @@ const byId = (id) => document.getElementById(id)
 const viewport = byId('geoViewport')
 const flatMap = byId('realGeo')
 const sceneHost = byId('geoScene')
+const panelContent = byId('geoPanelContent')
 const options = byId('cityOptions')
 const registration = byId('geoRegistration')
 const message = byId('geoMessage')
@@ -59,6 +61,7 @@ function countCities() {
 }
 
 function selectState(uf) {
+  const selectionChanged = currentState !== uf
   currentState = uf
   if (quiz && !chosen.has(uf)) {
     chosen.add(uf)
@@ -67,9 +70,14 @@ function selectState(uf) {
   }
   renderPanel()
   updateMap()
+  if (selectionChanged) {
+    animateCard(panelContent)
+    animateCard(mapSelection)
+  }
 }
 
 function renderPanel() {
+  panelContent.dataset.status = currentState ? statusFor(currentState) : 'neutral'
   byId('geoTitle').textContent = currentState ? stateNames[currentState] : 'Selecione um estado'
   byId('geoLabel').textContent = currentState || (quiz ? 'DESAFIO' : 'ATUAÇÃO NACIONAL')
   options.replaceChildren()

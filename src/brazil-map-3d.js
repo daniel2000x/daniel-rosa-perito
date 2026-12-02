@@ -136,7 +136,8 @@ export function createBrazilMap3D(host, geography, { canvas, context, stateNames
       if (reducedMotion.matches) {
         state.group.position.y = lift
       } else {
-        gsap.to(state.group.position, { y: lift, duration: 0.42, ease: 'power2.out', onUpdate: invalidate })
+        const duration = selected ? 0.3 : highlight ? 0.1 : 0.22
+        gsap.to(state.group.position, { y: lift, duration, ease: 'power2.out', onUpdate: invalidate })
       }
     }
     invalidate()

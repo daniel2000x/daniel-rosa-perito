@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import './AssistenteForense.css'
+import { animateCard } from '../card-motion'
 
 // Versão gratuita: não chama APIs externas nem envia mensagens a servidores.
 // Respostas técnicas pré-programadas; não é uma IA generativa.
@@ -121,6 +122,12 @@ function responder(pergunta) {
   return 'Ainda não tenho uma resposta preparada para essa pergunta. Posso explicar cadeia de custódia, hash, metadados, WhatsApp, capturas de tela, recuperação de dados, celulares, assinaturas digitais, logs e outros assuntos. Digite “assuntos” para ver a lista completa. Para analisar um caso concreto, procure atendimento profissional.'
 }
 
+function animateGuidePanel(panel) {
+  if (!panel) return
+  const animation = animateCard(panel)
+  return animation ? () => animation.cancel() : undefined
+}
+
 export default function AssistenteForense() {
   const [aberto, setAberto] = useState(false)
   const [mensagens, setMensagens] = useState([{ role: 'assistant', content: BOAS_VINDAS }])
@@ -129,7 +136,10 @@ export default function AssistenteForense() {
   const campo = useRef(null)
 
   useEffect(() => {
-    if (aberto) fim.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
+    if (aberto) {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      fim.current?.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth', block: 'end' })
+    }
   }, [mensagens, aberto])
 
   function enviar(texto) {
@@ -147,7 +157,7 @@ export default function AssistenteForense() {
   return (
     <div className="dr-ai" aria-label="Guia Forense interativo">
       {aberto && (
-        <section className="dr-ai-panel" aria-label="Conversa com o guia de perícia digital">
+        <section ref={animateGuidePanel} className="dr-ai-panel" aria-label="Conversa com o guia de perícia digital">
           <header className="dr-ai-header">
             <div className="dr-ai-avatar" aria-hidden="true">✦</div>
             <div className="dr-ai-heading">

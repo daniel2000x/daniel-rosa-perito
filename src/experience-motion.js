@@ -32,7 +32,7 @@ motion.add('(prefers-reduced-motion: no-preference)', () => {
 }, hero)
 
 const cardSelector = [
-  '.metric', '.credential', '.cv-band', '.radar-card', '.case-step', '.lab-display', '.choice',
+  '.metric', '.credential', '.cv-band', '.radar-card', '.lab-display', '.choice',
   '.method-list > div', '.iso-card', '.geo-board', '.geo-panel', '.labor-strip', '.contact-link',
 ].join(', ')
 

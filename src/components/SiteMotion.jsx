@@ -1,5 +1,21 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import './SiteMotion.css'
+
+const consultaMovimentoReduzido = '(prefers-reduced-motion: reduce)'
+
+function observarPreferenciaDeMovimento(atualizar) {
+  const preferencia = window.matchMedia(consultaMovimentoReduzido)
+  preferencia.addEventListener('change', atualizar)
+  return () => preferencia.removeEventListener('change', atualizar)
+}
+
+function prefereMovimentoReduzido() {
+  return window.matchMedia(consultaMovimentoReduzido).matches
+}
+
+function preferenciaInicialNoServidor() {
+  return true
+}
 
 /** Barra discreta de leitura. Atualiza somente o estilo da barra, sem
  * provocar novos renders da pagina inteira a cada rolagem. */
@@ -51,7 +67,24 @@ export function AnimatedCounter({ value }) {
   const numeroFinal = Number.isFinite(Number(value))
     ? Math.max(0, Math.round(Number(value)))
     : 0
+  const movimentoReduzido = useSyncExternalStore(
+    observarPreferenciaDeMovimento,
+    prefereMovimentoReduzido,
+    preferenciaInicialNoServidor,
+  )
+  const podeAnimar = !movimentoReduzido && numeroFinal > 0 && typeof IntersectionObserver !== 'undefined'
 
+  return (
+    <span className="site-animated-counter">
+      {podeAnimar
+        ? <ContagemAnimada key={numeroFinal} numeroFinal={numeroFinal} />
+        : <span aria-hidden="true">{numeroFinal}</span>}
+      <span className="site-motion-sr-only">{numeroFinal}</span>
+    </span>
+  )
+}
+
+function ContagemAnimada({ numeroFinal }) {
   const [mostrado, setMostrado] = useState(0)
   const alvoRef = useRef(null)
 
@@ -59,17 +92,9 @@ export function AnimatedCounter({ value }) {
     const alvo = alvoRef.current
     if (!alvo) return undefined
 
-    const movimentoReduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (movimentoReduzido || !('IntersectionObserver' in window) || numeroFinal === 0) {
-      // Atualizacao de estado intencional apenas no fallback/acessibilidade.
-      setMostrado(numeroFinal)
-      return undefined
-    }
-
     let frame = null
     let inicio = null
     let iniciado = false
-    let observador
 
     function animar(instante) {
       if (inicio === null) inicio = instante
@@ -81,11 +106,10 @@ export function AnimatedCounter({ value }) {
         frame = window.requestAnimationFrame(animar)
       } else {
         frame = null
-        setMostrado(numeroFinal)
       }
     }
 
-    observador = new IntersectionObserver((entradas) => {
+    const observador = new IntersectionObserver((entradas) => {
       if (iniciado || !entradas.some((entrada) => entrada.isIntersecting)) return
       iniciado = true
       observador.disconnect()
@@ -100,12 +124,7 @@ export function AnimatedCounter({ value }) {
     }
   }, [numeroFinal])
 
-  return (
-    <span ref={alvoRef} className="site-animated-counter">
-      <span aria-hidden="true">{mostrado}</span>
-      <span className="site-motion-sr-only">{numeroFinal}</span>
-    </span>
-  )
+  return <span ref={alvoRef} aria-hidden="true">{mostrado}</span>
 }
 
 export default SiteMotion

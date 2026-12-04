@@ -63,7 +63,7 @@ function applyNews(rows){
  const serialized=JSON.stringify(good);if(serialized===lastNews)return;lastNews=serialized
  const num=i=>String(i+1).padStart(2,'0'),meta=n=>(n.tribunal||'ATUAÇÃO PERICIAL')+' / '+date(n.publicado_em)
  const cards=good.map((n,i)=>{
-   const el=cardTemplate.cloneNode(true);el.classList.toggle('radar-feature',i===0);el.setAttribute('aria-label','Atualização '+(i+1)+' de '+good.length)
+   const el=cardTemplate.cloneNode(true);el.setAttribute('aria-label','Atualização '+(i+1)+' de '+good.length)
    const spans=el.querySelectorAll('.radar-card-top span');spans[0].textContent=meta(n);spans[1].textContent=num(i)
    el.querySelector('h3').textContent=n.titulo;el.querySelector('p').textContent=n.resumo;el.querySelector('.radar-card-bottom span').textContent=n.localidade||'Atualização profissional';return el
  })
@@ -84,10 +84,10 @@ async function request(view,params){const url=new URL('/rest/v1/'+view,publicUrl
 function showMapStatus(value){$('#mapSync').textContent=value;$('.metrics-strip .metric p').textContent=value}
 async function syncRadar(){
  if(busy||document.hidden)return
- if(!publicUrl||!publicKey){showMapStatus('Dados confirmados em 01/12/2026 · sincronização não configurada neste ambiente.');$('#newsSync').textContent='Registros confirmados em 01/12/2026 · sincronização não configurada neste ambiente.';return}
+ if(!publicUrl||!publicKey){showMapStatus('Dados confirmados em 03/12/2026 · sincronização não configurada neste ambiente.');$('#newsSync').textContent='Registros confirmados em 01/12/2026 · sincronização não configurada neste ambiente.';return}
  busy=true
  try{await Promise.all([
-  request('radar_mapa_nomeacoes',{select:'estado,cidade,quantidade',order:'estado.asc,cidade.asc'}).then(rows=>{applyMap(rows);mapLoaded=true;showMapStatus('Sincronizado com DR Radar · '+stamp())}).catch(()=>showMapStatus(mapLoaded?'Sem conexão · exibindo última sincronização.':'Dados de 01/12/2026 · atualização temporariamente indisponível.')),
+  request('radar_mapa_nomeacoes',{select:'estado,cidade,quantidade',order:'estado.asc,cidade.asc'}).then(rows=>{applyMap(rows);mapLoaded=true;showMapStatus('Sincronizado com DR Radar · '+stamp())}).catch(()=>showMapStatus(mapLoaded?'Sem conexão · exibindo última sincronização.':'Dados de 03/12/2026 · atualização temporariamente indisponível.')),
   request('radar_noticias_publicas',{select:'id,titulo,resumo,tribunal,localidade,publicado_em',order:'publicado_em.desc,id.desc',limit:'20'}).then(rows=>{applyNews(rows);newsLoaded=true;$('#newsSync').textContent='Sincronizado com DR Radar · '+stamp()}).catch(()=>{$('#newsSync').textContent=newsLoaded?'Sem conexão · exibindo última sincronização.':'Dados de 01/12/2026 · atualização temporariamente indisponível.'})
  ])}finally{busy=false}
 }

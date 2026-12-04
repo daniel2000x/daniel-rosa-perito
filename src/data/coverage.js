@@ -17,7 +17,7 @@ export const initialAppointments = {
     "Poço Verde": 1,
     "São Domingos": 1,
     "Simão Dias": 1,
-    "Socorro": 2,
+    "Socorro": 5,
     "Tobias Barreto": 1,
     "Umbaúba": 1,
   },

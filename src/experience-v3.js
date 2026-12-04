@@ -57,6 +57,38 @@ const date=value=>new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',
 const stamp=()=>new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',dateStyle:'short',timeStyle:'short'}).format(new Date())
 const track=$('#radarTrack'),cardTemplate=track.firstElementChild.cloneNode(true)
 let lastNews='',busy=false,mapLoaded=false,newsLoaded=false
+function decisionLink(value) {
+  if (typeof value !== 'string' || !value) return null
+
+  try {
+    const url = new URL(value)
+    if (url.protocol === 'https:' && url.hostname.endsWith('.jus.br')
+      && !url.username && !url.password && !url.port) return url
+  } catch {
+    return null
+  }
+
+  return null
+}
+
+function setDecisionLink(card, value) {
+  const footer = card.querySelector('.radar-card-bottom')
+  footer.querySelector('.radar-decision')?.remove()
+
+  const href = decisionLink(value)
+  if (!href) return
+
+  const link = document.createElement('a')
+  link.className = 'radar-decision'
+  link.href = href.href
+  link.target = '_blank'
+  link.rel = 'noopener noreferrer'
+  const consultation = href.hostname === 'comunica.pje.jus.br' && href.pathname === '/consulta'
+  link.textContent = consultation ? 'Consultar processo no Diário da Justiça' : 'Ver teor da decisão'
+  link.setAttribute('aria-label', link.textContent + ' — ' + card.querySelector('h3').textContent + ' (abre em nova aba)')
+  footer.append(link)
+}
+
 function applyNews(rows){
  const good=rows.filter(n=>n&&typeof n.titulo==='string'&&typeof n.resumo==='string'&&Number.isFinite(Date.parse(n.publicado_em))).slice(0,20)
  if(rows.length&&!good.length)throw Error('Notícias inválidas')
@@ -65,7 +97,9 @@ function applyNews(rows){
  const cards=good.map((n,i)=>{
    const el=cardTemplate.cloneNode(true);el.setAttribute('aria-label','Atualização '+(i+1)+' de '+good.length)
    const spans=el.querySelectorAll('.radar-card-top span');spans[0].textContent=meta(n);spans[1].textContent=num(i)
-   el.querySelector('h3').textContent=n.titulo;el.querySelector('p').textContent=n.resumo;el.querySelector('.radar-card-bottom span').textContent=n.localidade||'Atualização profissional';return el
+   el.querySelector('h3').textContent=n.titulo;el.querySelector('p').textContent=n.resumo;el.querySelector('.radar-card-bottom span').textContent=n.localidade||'Atualização profissional'
+   setDecisionLink(el,n.decisao_url)
+   return el
  })
  if(!cards.length){const el=cardTemplate.cloneNode(true);el.setAttribute('aria-label','Sem atualizações');el.querySelector('.radar-card-top').textContent='DR RADAR';el.querySelector('h3').textContent='Nenhuma atualização publicada.';el.querySelector('p').textContent='Novos registros serão exibidos automaticamente.';el.querySelector('.radar-card-bottom').textContent='Atualizações profissionais';cards.push(el)}
  track.replaceChildren(...cards)
@@ -88,7 +122,7 @@ async function syncRadar(){
  busy=true
  try{await Promise.all([
   request('radar_mapa_nomeacoes',{select:'estado,cidade,quantidade',order:'estado.asc,cidade.asc'}).then(rows=>{applyMap(rows);mapLoaded=true;showMapStatus('Sincronizado com DR Radar · '+stamp())}).catch(()=>showMapStatus(mapLoaded?'Sem conexão · exibindo última sincronização.':'Dados de 03/12/2026 · atualização temporariamente indisponível.')),
-  request('radar_noticias_publicas',{select:'id,titulo,resumo,tribunal,localidade,publicado_em',order:'publicado_em.desc,id.desc',limit:'20'}).then(rows=>{applyNews(rows);newsLoaded=true;$('#newsSync').textContent='Sincronizado com DR Radar · '+stamp()}).catch(()=>{$('#newsSync').textContent=newsLoaded?'Sem conexão · exibindo última sincronização.':'Dados de 01/12/2026 · atualização temporariamente indisponível.'})
+  request('radar_noticias_publicas',{select:'id,titulo,resumo,tribunal,localidade,publicado_em,decisao_url',order:'publicado_em.desc,id.desc',limit:'20'}).then(rows=>{applyNews(rows);newsLoaded=true;$('#newsSync').textContent='Sincronizado com DR Radar · '+stamp()}).catch(()=>{$('#newsSync').textContent=newsLoaded?'Sem conexão · exibindo última sincronização.':'Dados de 01/12/2026 · atualização temporariamente indisponível.'})
  ])}finally{busy=false}
 }
 syncRadar()

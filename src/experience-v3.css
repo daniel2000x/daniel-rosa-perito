@@ -15,3 +15,29 @@
 
 .feed-status{padding:0 18px 12px;font-size:11px;color:#53616a;line-height:1.5}.dr-ai{z-index:60}.dr-ai-fab{transition:transform 120ms var(--ease)}.dr-ai-fab:active{transform:scale(.97)}.dr-ai-panel{max-height:calc(100dvh - 100px)}
 @media(prefers-reduced-motion:reduce){.dr-ai *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.radar-card-bottom {
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.radar-decision {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  text-underline-offset: 0.24em;
+  text-decoration: underline;
+}
+
+.radar-decision::after {
+  content: ' ↗';
+}
+
+.radar-decision:hover {
+  color: var(--white);
+}
+
+.radar-decision:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}

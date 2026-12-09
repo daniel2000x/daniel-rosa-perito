@@ -16,7 +16,7 @@ areas.forEach(([title], index) => {
   button.className = 'choice'
   button.type = 'button'
   button.setAttribute('aria-pressed', String(index === 0))
-  button.innerHTML = `<small>${String(index + 1).padStart(2, '0')}</small><span>${title}</span><span class="arrow">↗</span>`
+  button.innerHTML = `<small>${String(index + 1).padStart(2, '0')}</small><span>${title}</span><span class="arrow" aria-hidden="true"></span>`
   button.addEventListener('click', () => selectArea(index))
   choices.append(button)
 })
@@ -47,7 +47,7 @@ const steps=[['Definição do objeto','O trabalho começa pela compreensão do p
 const nav=$('#nav'),toggle=$('.nav-toggle');function closeMenu(){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Abrir menu');toggle.textContent='☰'}toggle.addEventListener('click',()=>{if(nav.classList.contains('open'))closeMenu();else{nav.classList.add('open');toggle.setAttribute('aria-expanded','true');toggle.setAttribute('aria-label','Fechar menu');toggle.textContent='×'}});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('pointerdown',e=>{if(!$('.header').contains(e.target))closeMenu()});window.matchMedia('(min-width:851px)').addEventListener('change',closeMenu);document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(nav.classList.contains('open')){closeMenu();toggle.focus()}}});let frame=0;function progress(){frame=0;const d=document.documentElement;$('.progress').style.transform=`scaleX(${Math.min(1,Math.max(0,window.scrollY/Math.max(1,d.scrollHeight-innerHeight)))})`}window.addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(progress)},{passive:true});window.addEventListener('resize',progress);progress();document.getElementById('footerYear').textContent=String(new Date().getFullYear());
 
 // DR Radar: native scrolling, auto rotation only when visible and idle.
-(()=>{const track=document.querySelector('#radarTrack'),carousel=track.closest('.radar-carousel'),pause=document.querySelector('#radarPause'),reduce=matchMedia('(prefers-reduced-motion: reduce)');let stopped=reduce.matches,visible=false,hover=false,focused=false,timer=null,index=0,scrollTimer=null,cards=[...track.children],dots=[...carousel.querySelectorAll('[data-slide]')];const maxIndex=()=>cards.reduce((n,c,i)=>c.offsetLeft-cards[0].offsetLeft<=track.scrollWidth-track.clientWidth+2?i:n,0);function sync(){let near=0;cards.forEach((c,i)=>{if(Math.abs(c.offsetLeft-cards[0].offsetLeft-track.scrollLeft)<Math.abs(cards[near].offsetLeft-cards[0].offsetLeft-track.scrollLeft))near=i});index=Math.min(near,maxIndex());document.querySelector('#radarIndex').textContent=String(index+1).padStart(2,'0')+' / '+String(maxIndex()+1).padStart(2,'0');dots.forEach((d,i)=>{d.hidden=i>maxIndex();d.setAttribute('aria-pressed',String(i===index))})}function go(i,manual=false){let max=maxIndex();i=(i+max+1)%(max+1);track.scrollTo({left:cards[i].offsetLeft-cards[0].offsetLeft,behavior:reduce.matches?'instant':'smooth'});index=i;if(manual)document.querySelector('#radarStatus').textContent='Atualização '+(i+1)+': '+cards[i].querySelector('h3').textContent;restart()}function restart(){clearInterval(timer);timer=null;if(!stopped&&visible&&!hover&&!focused&&!document.hidden&&maxIndex()>0)timer=setInterval(()=>go(index+1),5500)}function pauseLabel(){pause.textContent=stopped?'▶':'Ⅱ';pause.setAttribute('aria-label',stopped?'Reproduzir rotação automática':'Pausar rotação automática');pause.title=pause.getAttribute('aria-label');restart()}pause.addEventListener('click',()=>{stopped=!stopped;pauseLabel()});document.querySelector('#radarPrev').addEventListener('click',()=>go(index-1,true));document.querySelector('#radarNext').addEventListener('click',()=>go(index+1,true));carousel.querySelector('.radar-pagination').addEventListener('click',e=>{const d=e.target.closest('[data-slide]');if(d)go(Number(d.dataset.slide),true)});document.addEventListener('dr:news',()=>{cards=[...track.children];dots=[...carousel.querySelectorAll('[data-slide]')];index=0;track.scrollLeft=0;sync();restart()});track.addEventListener('scroll',()=>{clearTimeout(scrollTimer);scrollTimer=setTimeout(sync,100)},{passive:true});carousel.addEventListener('mouseenter',()=>{hover=true;restart()});carousel.addEventListener('mouseleave',()=>{hover=false;restart()});carousel.addEventListener('focusin',()=>{focused=true;restart()});carousel.addEventListener('focusout',e=>{if(!carousel.contains(e.relatedTarget)){focused=false;restart()}});track.addEventListener('pointerdown',()=>{clearInterval(timer)});track.addEventListener('pointerup',restart);track.addEventListener('pointercancel',restart);document.addEventListener('visibilitychange',restart);reduce.addEventListener('change',()=>{stopped=reduce.matches;pauseLabel()});new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;restart()},{threshold:.25}).observe(carousel);window.addEventListener('resize',()=>{sync();restart()});sync();pauseLabel()})();
+(()=>{const track=document.querySelector('#radarTrack'),carousel=track.closest('.radar-carousel'),pause=document.querySelector('#radarPause'),reduce=matchMedia('(prefers-reduced-motion: reduce)');let stopped=reduce.matches,visible=false,hover=false,focused=false,timer=null,index=0,scrollTimer=null,cards=[...track.children],dots=[...carousel.querySelectorAll('[data-slide]')];const maxIndex=()=>cards.reduce((n,c,i)=>c.offsetLeft-cards[0].offsetLeft<=track.scrollWidth-track.clientWidth+2?i:n,0);function sync(){let near=0;cards.forEach((c,i)=>{if(Math.abs(c.offsetLeft-cards[0].offsetLeft-track.scrollLeft)<Math.abs(cards[near].offsetLeft-cards[0].offsetLeft-track.scrollLeft))near=i});index=Math.min(near,maxIndex());document.querySelector('#radarIndex').textContent=String(index+1).padStart(2,'0')+' / '+String(maxIndex()+1).padStart(2,'0');dots.forEach((d,i)=>{d.hidden=i>maxIndex();d.setAttribute('aria-pressed',String(i===index))})}function go(i,manual=false){let max=maxIndex();i=(i+max+1)%(max+1);track.scrollTo({left:cards[i].offsetLeft-cards[0].offsetLeft,behavior:reduce.matches?'instant':'smooth'});index=i;if(manual)document.querySelector('#radarStatus').textContent='Atualização '+(i+1)+': '+cards[i].querySelector('h3').textContent;restart()}function restart(){clearInterval(timer);timer=null;if(!stopped&&visible&&!hover&&!focused&&!document.hidden&&maxIndex()>0)timer=setInterval(()=>go(index+1),5500)}function pauseLabel(){pause.classList.toggle('is-paused',stopped);pause.setAttribute('aria-label',stopped?'Reproduzir rotação automática':'Pausar rotação automática');pause.title=pause.getAttribute('aria-label');restart()}pause.addEventListener('click',()=>{stopped=!stopped;pauseLabel()});document.querySelector('#radarPrev').addEventListener('click',()=>go(index-1,true));document.querySelector('#radarNext').addEventListener('click',()=>go(index+1,true));carousel.querySelector('.radar-pagination').addEventListener('click',e=>{const d=e.target.closest('[data-slide]');if(d)go(Number(d.dataset.slide),true)});document.addEventListener('dr:news',()=>{cards=[...track.children];dots=[...carousel.querySelectorAll('[data-slide]')];index=0;track.scrollLeft=0;sync();restart()});track.addEventListener('scroll',()=>{clearTimeout(scrollTimer);scrollTimer=setTimeout(sync,100)},{passive:true});carousel.addEventListener('mouseenter',()=>{hover=true;restart()});carousel.addEventListener('mouseleave',()=>{hover=false;restart()});carousel.addEventListener('focusin',()=>{focused=true;restart()});carousel.addEventListener('focusout',e=>{if(!carousel.contains(e.relatedTarget)){focused=false;restart()}});track.addEventListener('pointerdown',()=>{clearInterval(timer)});track.addEventListener('pointerup',restart);track.addEventListener('pointercancel',restart);document.addEventListener('visibilitychange',restart);reduce.addEventListener('change',()=>{stopped=reduce.matches;pauseLabel()});new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;restart()},{threshold:.25}).observe(carousel);window.addEventListener('resize',()=>{sync();restart()});sync();pauseLabel()})();
 
 /* Synchronize exclusively with the public, aggregated Radar views. API
    strings are assigned with textContent, never interpreted as markup. */
@@ -92,6 +92,15 @@ function setDecisionLink(card, value) {
 function applyNews(rows){
  const good=rows.filter(n=>n&&typeof n.titulo==='string'&&typeof n.resumo==='string'&&Number.isFinite(Date.parse(n.publicado_em))).slice(0,20)
  if(rows.length&&!good.length)throw Error('Notícias inválidas')
+ const newest = good[0]
+ const record = $('#newsRecord')
+ record.hidden = !newest
+ if (newest) {
+   const published = new Date(newest.publicado_em)
+   const time = record.querySelector('time')
+   time.dateTime = published.toISOString()
+   time.textContent = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo' }).format(published)
+ }
  const serialized=JSON.stringify(good);if(serialized===lastNews)return;lastNews=serialized
  const num=i=>String(i+1).padStart(2,'0'),meta=n=>(n.tribunal||'ATUAÇÃO PERICIAL')+' / '+date(n.publicado_em)
  const cards=good.map((n,i)=>{
@@ -108,21 +117,43 @@ function applyNews(rows){
 }
 function applyMap(rows){
  const next=Object.create(null)
- for(const row of rows){if(!Object.hasOwn(stateNames,row.estado)||typeof row.cidade!=='string'||!row.cidade.trim()||!Number.isSafeInteger(Number(row.quantidade))||Number(row.quantidade)<=0)continue;const cities=next[row.estado]||(next[row.estado]=Object.create(null));cities[row.cidade]=(cities[row.cidade]||0)+Number(row.quantidade)}
+ for(const row of rows){if(!Object.prototype.hasOwnProperty.call(stateNames,row.estado)||typeof row.cidade!=='string'||!row.cidade.trim()||!Number.isSafeInteger(Number(row.quantidade))||Number(row.quantidade)<=0)continue;const cities=next[row.estado]||(next[row.estado]=Object.create(null));cities[row.cidade]=(cities[row.cidade]||0)+Number(row.quantidade)}
  if(rows.length&&!Object.keys(next).length)throw Error('Dados geográficos inválidos')
  const states=Object.keys(next),localities=states.reduce((n,s)=>n+Object.keys(next[s]).length,0),appointments=states.reduce((n,s)=>n+Object.values(next[s]).reduce((a,b)=>a+b,0),0)
- for(const scope of ['.metrics-strip','#cobertura']){const values=document.querySelectorAll(scope+' .metric strong');[appointments,localities,states.length].forEach((value,i)=>{if(values[i])values[i].textContent=String(value).padStart(i===2?2:1,'0')})}
+ const totals = [appointments, localities, states.length]
+ for (const selector of ['.hero-stats strong', '#cobertura .metric strong']) {
+   document.querySelectorAll(selector).forEach((value, i) => { value.textContent = totals[i] })
+ }
  document.dispatchEvent(new CustomEvent('dr:map',{detail:next}))
 }
-async function request(view,params){const url=new URL('/rest/v1/'+view,publicUrl);url.search=new URLSearchParams(params).toString();const r=await fetch(url,{headers:{apikey:publicKey},signal:AbortSignal.timeout(12000),cache:'no-store'});if(!r.ok)throw Error('Radar indisponível');const rows=await r.json();if(!Array.isArray(rows))throw Error('Resposta inválida');return rows}
-function showMapStatus(value){$('#mapSync').textContent=value;$('.metrics-strip .metric p').textContent=value}
+async function request(view, params) {
+  const url = new URL('/rest/v1/' + view, publicUrl)
+  url.search = new URLSearchParams(params).toString()
+  const controller = new AbortController()
+  const timeout = setTimeout(() => controller.abort(), 12000)
+
+  try {
+    const response = await fetch(url, {
+      headers: { apikey: publicKey },
+      signal: controller.signal,
+      cache: 'no-store',
+    })
+    if (!response.ok) throw Error('Radar indisponível')
+    const rows = await response.json()
+    if (!Array.isArray(rows)) throw Error('Resposta inválida')
+    return rows
+  } finally {
+    clearTimeout(timeout)
+  }
+}
+function showMapStatus(value){$('#mapSync').textContent=value}
 async function syncRadar(){
  if(busy||document.hidden)return
- if(!publicUrl||!publicKey){showMapStatus('Dados confirmados em 03/12/2026 · sincronização não configurada neste ambiente.');$('#newsSync').textContent='Registros confirmados em 01/12/2026 · sincronização não configurada neste ambiente.';return}
+ if(!publicUrl||!publicKey){showMapStatus('Dados do mapa confirmados em 03/12/2026 · referência estática.');$('#newsSync').textContent='Registros de referência.';return}
  busy=true
  try{await Promise.all([
-  request('radar_mapa_nomeacoes',{select:'estado,cidade,quantidade',order:'estado.asc,cidade.asc'}).then(rows=>{applyMap(rows);mapLoaded=true;showMapStatus('Sincronizado com DR Radar · '+stamp())}).catch(()=>showMapStatus(mapLoaded?'Sem conexão · exibindo última sincronização.':'Dados de 03/12/2026 · atualização temporariamente indisponível.')),
-  request('radar_noticias_publicas',{select:'id,titulo,resumo,tribunal,localidade,publicado_em,decisao_url',order:'publicado_em.desc,id.desc',limit:'20'}).then(rows=>{applyNews(rows);newsLoaded=true;$('#newsSync').textContent='Sincronizado com DR Radar · '+stamp()}).catch(()=>{$('#newsSync').textContent=newsLoaded?'Sem conexão · exibindo última sincronização.':'Dados de 01/12/2026 · atualização temporariamente indisponível.'})
+  request('radar_mapa_nomeacoes',{select:'estado,cidade,quantidade',order:'estado.asc,cidade.asc'}).then(rows=>{applyMap(rows);mapLoaded=true;showMapStatus('Última sincronização com DR Radar: '+stamp())}).catch(()=>showMapStatus(mapLoaded?'Sem conexão · exibindo última sincronização.':'Dados de 03/12/2026 · atualização temporariamente indisponível.')),
+  request('radar_noticias_publicas',{select:'id,titulo,resumo,tribunal,localidade,publicado_em,decisao_url',order:'publicado_em.desc,id.desc',limit:'20'}).then(rows=>{applyNews(rows);newsLoaded=true;$('#newsSync').textContent='Última sincronização com DR Radar: '+stamp()}).catch(()=>{$('#newsSync').textContent=newsLoaded?'Sem conexão · exibindo última sincronização.':'Registros de referência · atualização temporariamente indisponível.'})
  ])}finally{busy=false}
 }
 syncRadar()

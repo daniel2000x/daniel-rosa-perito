@@ -1,0 +1,32 @@
+:root {
+  color: #0b1626;
+  background: #f2f5f7;
+  font: 16px/1.6 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; text-underline-offset: 4px; }
+a:focus-visible { outline: 3px solid #328ad0; outline-offset: 4px; }
+.skip-link { position: fixed; z-index: 1; top: 12px; left: 12px; padding: 12px 16px; background: #fff; transform: translateY(calc(-100% - 16px)); }
+.skip-link:focus { transform: none; }
+.wrap { width: min(90%, 1120px); margin-inline: auto; }
+.reading-width { max-width: 760px; }
+.site-header, .service-intro, .site-footer { background: #0b1626; color: #f7fbff; }
+.header-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; min-height: 72px; padding-block: 14px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; line-height: 1.25; }
+.brand strong { font-size: 29px; letter-spacing: -.07em; }
+.brand small { display: block; color: #c1cee0; }
+.brand strong span { color: #b7e9f1; }
+.service-intro { padding-block: clamp(50px, 9vw, 106px); background: radial-gradient(ellipse at top right, #203f62, #0b1626 68%); }
+h1, h2 { font-weight: 550; letter-spacing: -.045em; line-height: 1.13; }
+h1 { font-size: clamp(2.35rem, 7vw, 4.9rem); margin: 0; }
+h2 { font-size: clamp(1.55rem, 4vw, 2.2rem); margin: 0; }
+.service-intro p { font-size: 1.15rem; color: #c6d9ee; max-width: 570px; margin: 22px 0; }
+.contact-button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 18px; background: #b7e9f1; color: #0b1626; border: 1px solid #8dc1cd; border-radius: 2px; text-decoration: none; font-weight: 650; }
+.contact-button:hover { background: #d6f2f6; }
+.contact-button.secondary { background: transparent; border-color: #536479; }
+.service-content { padding-block: clamp(38px, 7vw, 72px); }
+.service-content section { margin-bottom: 32px; padding-bottom: 18px; border-bottom: 1px solid #cbd5df; }
+.service-content p { color: #42556b; }
+.contact-options { display: flex; flex-wrap: wrap; gap: 12px; margin-block: 18px; }
+.site-footer { padding-block: 24px; }

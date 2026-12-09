@@ -1,6 +1,17 @@
+import { readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
+
+const specialtiesDirectory = new URL('./pericia/', import.meta.url)
+const specialties = Object.fromEntries(
+  readdirSync(specialtiesDirectory, { withFileTypes: true })
+    .filter(entry => entry.isDirectory())
+    .map(entry => [
+      entry.name,
+      fileURLToPath(new URL(`${entry.name}/index.html`, specialtiesDirectory)),
+    ]),
+)
 
 export default defineConfig({
   plugins: [react()],
@@ -9,8 +20,7 @@ export default defineConfig({
     rolldownOptions: {
       input: {
         main: fileURLToPath(new URL('./index.html', import.meta.url)),
-        assinaturas: fileURLToPath(new URL('./pericia/assinaturas-eletronicas/index.html', import.meta.url)),
-        assistencia: fileURLToPath(new URL('./pericia/assistencia-tecnica/index.html', import.meta.url)),
+        ...specialties,
       },
     },
   },

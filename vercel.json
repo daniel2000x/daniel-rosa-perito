@@ -2,8 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/pericia/assinaturas-eletronicas", "destination": "/pericia/assinaturas-eletronicas/index.html" },
-    { "source": "/pericia/assistencia-tecnica", "destination": "/pericia/assistencia-tecnica/index.html" }
+    { "source": "/pericia/:especialidade", "destination": "/pericia/:especialidade/index.html" }
   ],
   "headers": [
     {

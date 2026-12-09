@@ -7,11 +7,28 @@ const labDescription = $('#labDesc')
 const labTags = $('#labTags')
 const labGraphic = $('#labGraphic')
 const labIcon = $('#labIcon')
-const areas = [
-[labTitle.textContent, labDescription.textContent, Array.from(labTags.children, tag => tag.textContent).join('|'), 'doc'],['Biometria, selfie e prova de vida','Exame técnico de mecanismos de identificação biométrica, prova de vida e registros de autenticação em contratações digitais.','Selfie|Prova de vida|Identidade','face'],['Evidências digitais','Análise de elementos digitais relacionados ao processo, observando integridade, rastreabilidade e consistência.','Integridade|Rastreabilidade|Arquivos','finger'],['Documentos e arquivos digitais','Exame de documentos eletrônicos, propriedades, metadados, datas, versões e outros elementos relevantes.','Metadados|Versões|Datas','doc'],['Sistemas e softwares','Avaliação de aplicações, funcionalidades, registros produzidos por software e comportamento de ambientes computacionais.','Sistemas|Aplicações|Registros','grid'],['Logs e registros de sistemas','Análise de logs, registros de acesso, eventos e autenticações produzidos por sistemas e infraestrutura.','Eventos|Logs|Acessos','grid'],['E-mails e comunicações eletrônicas','Exame de mensagens eletrônicas, cabeçalhos e registros associados à demanda judicial.','Mensagens|Cabeçalhos|Registros','doc'],['Bancos de dados e registros','Análise de informações armazenadas, históricos de operações e consistência de dados.','Histórico|Registros|Consistência','grid'],['Autenticidade e integridade digital','Avaliação de hashes, registros e outros mecanismos técnicos de verificação de integridade.','Hash|Integridade|Autenticidade','finger'],['Acessos e identificação digital','Análise de registros de acesso, usuários, autenticações e endereços IP.','IP|Autenticações|Usuários','face'],['Quesitos e laudo pericial','Exames técnicos orientados pelos quesitos e elaboração de laudo documentado e fundamentado.','Quesitos|Metodologia|Laudo','doc'],['Blockchain e transações digitais','Análise de transações em blockchain, endereços, hashes e registros distribuídos.','Transações|Endereços|Hashes','chain'],['Cibersegurança e incidentes digitais','Exame de eventos de segurança, acessos e vestígios técnicos relacionados a incidentes digitais.','Logs|Eventos|Acessos','shield'],['Assistência técnica pericial','Suporte técnico para partes e advogados, incluindo quesitos, acompanhamento, análise de laudos e parecer técnico.','Quesitos|Parecer|Acompanhamento','doc']];
+const specialtyInfo = {
+  'assinaturas-eletronicas': [labDescription.textContent, Array.from(labTags.children, tag => tag.textContent).join('|'), 'doc'],
+  'biometria-facial-e-prova-de-vida': ['Exame técnico de mecanismos de identificação biométrica, prova de vida e registros de autenticação em contratações digitais.', 'Selfie|Prova de vida|Identidade', 'face'],
+  'evidencias-digitais': ['Análise de elementos digitais relacionados ao processo, observando integridade, rastreabilidade e consistência.', 'Integridade|Rastreabilidade|Arquivos', 'finger'],
+  'documentoscopia-digital-e-metadados': ['Exame de documentos eletrônicos, propriedades, metadados, datas, versões e outros elementos relevantes.', 'Metadados|Versões|Datas', 'doc'],
+  'sistemas-e-softwares': ['Avaliação de aplicações, funcionalidades, registros produzidos por software e comportamento de ambientes computacionais.', 'Sistemas|Aplicações|Registros', 'grid'],
+  'logs-e-registros-de-sistemas': ['Análise de logs, registros de acesso, eventos e autenticações produzidos por sistemas e infraestrutura.', 'Eventos|Logs|Acessos', 'grid'],
+  'emails-e-comunicacoes-eletronicas': ['Exame de mensagens eletrônicas, cabeçalhos e registros associados à demanda judicial.', 'Mensagens|Cabeçalhos|Registros', 'doc'],
+  'bancos-de-dados-e-registros': ['Análise de informações armazenadas, históricos de operações e consistência de dados.', 'Histórico|Registros|Consistência', 'grid'],
+  'autenticidade-e-integridade-digital': ['Avaliação de hashes, registros e outros mecanismos técnicos de verificação de integridade.', 'Hash|Integridade|Autenticidade', 'finger'],
+  'acessos-e-identificacao-digital': ['Análise de registros de acesso, usuários, autenticações e endereços IP.', 'IP|Autenticações|Usuários', 'face'],
+  'quesitos-e-laudo-pericial': ['Exames técnicos orientados pelos quesitos e elaboração de laudo documentado e fundamentado.', 'Quesitos|Metodologia|Laudo', 'doc'],
+  'blockchain-e-transacoes-digitais': ['Análise de transações em blockchain, endereços, hashes e registros distribuídos.', 'Transações|Endereços|Hashes', 'chain'],
+  'ciberseguranca-e-incidentes-digitais': ['Exame de eventos de segurança, acessos e vestígios técnicos relacionados a incidentes digitais.', 'Logs|Eventos|Acessos', 'shield'],
+  'assistencia-tecnica': ['Suporte técnico para partes e advogados, incluindo quesitos, acompanhamento, análise de laudos e parecer técnico.', 'Quesitos|Parecer|Acompanhamento', 'doc'],
+}
 const graphics={doc:labIcon.innerHTML,face:'<g fill="none" stroke="#b8daca" stroke-width="1.5"><path d="M87 58V25h33m80 0h33v33M87 142v33h33m80 0h33v-33"/><ellipse cx="160" cy="100" rx="46" ry="62"/><path d="M130 86h15m30 0h15m-30 4l-8 27h14m-24 16q18 11 36 0M114 74l92 0M114 126l92 0" stroke-dasharray="2 3"/></g>',finger:'<g fill="none" stroke="#b8daca" stroke-width="1.3" stroke-linecap="round">'+Array.from({length:10},(_,i)=>`<path d="M${94+i*5} ${166-i*2} C${63+i*6} ${47+i*4} ${140-i*2} ${15+i*7} 160 ${15+i*8} S${257-i*5} ${53+i*5} ${226-i*5} ${166-i*2}"/>`).join('')+'</g>',grid:'<g fill="#28434b" stroke="#b8daca" stroke-width="1.3">'+Array.from({length:9},(_,i)=>`<rect x="${99+i%3*43}" y="${39+Math.floor(i/3)*43}" width="36" height="36" rx="2"/>`).join('')+'</g><path d="M117 57h86M117 100h86M117 143h86M117 57v86M160 57v86M203 57v86" stroke="#b8daca" fill="none" opacity=".45"/>',chain:'<g fill="#28434b" stroke="#b8daca" stroke-width="1.5"><path d="M160 20l38 22v44l-38 22-38-22V42zM103 90l38 22v44l-38 22-38-22v-44zM217 90l38 22v44l-38 22-38-22v-44z"/><path d="M160 20v45m-38-23l38 23 38-23M160 65v43M103 90v45m-38-23l38 23 38-23m-38 23v43M217 90v45m-38-23l38 23 38-23m-38 23v43" fill="none"/></g>',shield:'<path d="M160 20l65 28v52q-4 51-65 80-61-29-65-80V48z" fill="#28434b" stroke="#b8daca" stroke-width="1.5"/><path d="M130 100l21 21 40-48" fill="none" stroke="#b8daca" stroke-width="4" stroke-linecap="round"/>'};
 const choices = $('#choices')
-areas.forEach(([title], index) => {
+const labDetails = $('#labDetails')
+const specialtyLinks = [...document.querySelectorAll('.service-links a')]
+specialtyLinks.forEach((link, index) => {
+  const title = link.textContent.trim()
   const button = document.createElement('button')
   button.className = 'choice'
   button.type = 'button'
@@ -24,13 +41,16 @@ areas.forEach(([title], index) => {
 function selectArea(index) {
   if (choices.children[index].getAttribute('aria-pressed') === 'true') return
 
-  const [title, description, tags, icon] = areas[index]
+  const link = specialtyLinks[index]
+  const slug = link.pathname.split('/').pop()
+  const [description, tags, icon] = specialtyInfo[slug]
   Array.from(choices.children).forEach((button, position) => {
     button.setAttribute('aria-pressed', String(index === position))
   })
 
   $('#labId').textContent = 'ANÁLISE / ' + String(index + 1).padStart(2, '0')
-  labTitle.textContent = title
+  labTitle.textContent = link.textContent.trim()
+  labDetails.href = link.href
   labDescription.textContent = description
   labTags.replaceChildren(...tags.split('|').map(tag => {
     const label = document.createElement('span')

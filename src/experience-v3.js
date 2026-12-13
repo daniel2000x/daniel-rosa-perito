@@ -91,11 +91,22 @@ function decisionLink(value) {
   return null
 }
 
-function setDecisionLink(card, value) {
+// Non-judicial sources come only from the site's own links for the matching news item.
+const sourceLinks = new Map(
+  Array.from(track.querySelectorAll('a[data-news-id]'), link => [link.dataset.newsId, link]),
+)
+
+function setNewsLink(card, news) {
   const footer = card.querySelector('.radar-card-bottom')
   footer.querySelector('.radar-decision')?.remove()
 
-  const href = decisionLink(value)
+  const source = sourceLinks.get(news.id)
+  if (source) {
+    footer.append(source.cloneNode(true))
+    return
+  }
+
+  const href = decisionLink(news.decisao_url)
   if (!href) return
 
   const link = document.createElement('a')
@@ -127,7 +138,7 @@ function applyNews(rows){
    const el=cardTemplate.cloneNode(true);el.setAttribute('aria-label','Atualização '+(i+1)+' de '+good.length)
    const spans=el.querySelectorAll('.radar-card-top span');spans[0].textContent=meta(n);spans[1].textContent=num(i)
    el.querySelector('h3').textContent=n.titulo;el.querySelector('p').textContent=n.resumo;el.querySelector('.radar-card-bottom span').textContent=n.localidade||'Atualização profissional'
-   setDecisionLink(el,n.decisao_url)
+   setNewsLink(el,n)
    return el
  })
  if(!cards.length){const el=cardTemplate.cloneNode(true);el.setAttribute('aria-label','Sem atualizações');el.querySelector('.radar-card-top').textContent='DR RADAR';el.querySelector('h3').textContent='Nenhuma atualização publicada.';el.querySelector('p').textContent='Novos registros serão exibidos automaticamente.';el.querySelector('.radar-card-bottom').textContent='Atualizações profissionais';cards.push(el)}

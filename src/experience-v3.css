@@ -16,6 +16,10 @@
 .feed-status{padding:0 18px 12px;font-size:11px;color:#53616a;line-height:1.5}.dr-ai{z-index:60}.dr-ai-fab{transition:transform 120ms var(--ease)}.dr-ai-fab:active{transform:scale(.97)}.dr-ai-panel{max-height:calc(100dvh - 100px)}
 @media(prefers-reduced-motion:reduce){.dr-ai *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
+.radar-card h3 {
+  text-wrap: balance;
+}
+
 .radar-card-bottom {
   align-items: flex-start;
   flex-wrap: wrap;
@@ -31,6 +35,7 @@
 
 .radar-decision::after {
   content: ' ↗';
+  font-family: 'Segoe UI Symbol', 'Apple Symbols', 'DejaVu Sans', sans-serif;
 }
 
 .radar-decision:hover {

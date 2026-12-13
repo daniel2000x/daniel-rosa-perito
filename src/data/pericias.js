@@ -57,8 +57,14 @@ export const periciasAtivas = {
       },
 
       {
+        nome: 'Aquidabã',
+        quantidade: 1,
+        varas: [],
+      },
+
+      {
         nome: 'Aracaju',
-        quantidade: 4,
+        quantidade: 5,
         varas: [
           '8ª Vara Cível de Aracaju',
           '1ª Vara Cível de Aracaju',
@@ -164,6 +170,14 @@ RJ: {
     estado: 'Ceará',
 
     cidades: [
+      {
+        nome: 'Fortaleza',
+        quantidade: 1,
+        varas: [
+          '23ª Vara Cível da Comarca de Fortaleza',
+        ],
+      },
+
       {
         nome: 'Itapipoca',
         quantidade: 1,

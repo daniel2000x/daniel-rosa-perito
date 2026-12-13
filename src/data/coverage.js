@@ -7,6 +7,7 @@ export const initialAppointments = {
   RO: {"Porto Velho": 1},
   SC: {"Mafra": 1},
   SE: {
+    "Aquidabã": 1,
     "Aracaju": 5,
     "Indiaroba": 1,
     "Itabaiana": 1,

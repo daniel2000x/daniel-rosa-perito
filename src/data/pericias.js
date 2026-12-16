@@ -10,7 +10,7 @@ export const periciasAtivas = {
     cidades: [
       {
         nome: "Itaporanga D'Ajuda",
-        quantidade: 24,
+        quantidade: 25,
         varas: [
           "1ª Vara Cível e Criminal de Itaporanga D'Ajuda",
         ],

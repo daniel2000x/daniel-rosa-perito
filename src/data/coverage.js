@@ -12,7 +12,7 @@ export const initialAppointments = {
     "Indiaroba": 1,
     "Itabaiana": 1,
     "Itabaianinha": 31,
-    "Itaporanga D'Ajuda": 24,
+    "Itaporanga D'Ajuda": 25,
     "Japaratuba": 1,
     "Neópolis": 1,
     "Poço Verde": 1,

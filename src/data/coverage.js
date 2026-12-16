@@ -3,7 +3,7 @@ export const initialAppointments = {
   CE: {"Fortaleza": 1, "Ipaumirim": 1, "Itapipoca": 1},
   DF: {"Ceilândia": 2},
   PE: {"Olinda": 1},
-  RJ: {"São João de Meriti": 1},
+  RJ: {"Duque de Caxias": 1, "São João de Meriti": 1},
   RO: {"Porto Velho": 1},
   SC: {"Mafra": 1},
   SE: {

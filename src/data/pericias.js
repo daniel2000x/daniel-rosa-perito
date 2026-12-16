@@ -128,6 +128,11 @@ RJ: {
 
   cidades: [
     {
+      nome: 'Duque de Caxias',
+      quantidade: 1,
+      varas: [],
+    },
+    {
       nome: 'São João de Meriti',
       quantidade: 1,
       varas: [

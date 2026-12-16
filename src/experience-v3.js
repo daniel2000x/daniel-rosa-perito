@@ -180,10 +180,10 @@ async function request(view, params) {
 function showMapStatus(value){$('#mapSync').textContent=value}
 async function syncRadar(){
  if(busy||document.hidden)return
- if(!publicUrl||!publicKey){showMapStatus('Dados do mapa confirmados em 12/12/2026 · referência estática.');$('#newsSync').textContent='Registros de referência.';return}
+ if(!publicUrl||!publicKey){showMapStatus('Dados do mapa confirmados em 16/12/2026 · referência estática.');$('#newsSync').textContent='Registros de referência.';return}
  busy=true
  try{await Promise.all([
-  request('radar_mapa_nomeacoes',{select:'estado,cidade,quantidade',order:'estado.asc,cidade.asc'}).then(rows=>{applyMap(rows);mapLoaded=true;showMapStatus('Última sincronização com DR Radar: '+stamp())}).catch(()=>showMapStatus(mapLoaded?'Sem conexão · exibindo última sincronização.':'Dados de 12/12/2026 · atualização temporariamente indisponível.')),
+  request('radar_mapa_nomeacoes',{select:'estado,cidade,quantidade',order:'estado.asc,cidade.asc'}).then(rows=>{applyMap(rows);mapLoaded=true;showMapStatus('Última sincronização com DR Radar: '+stamp())}).catch(()=>showMapStatus(mapLoaded?'Sem conexão · exibindo última sincronização.':'Dados de 16/12/2026 · atualização temporariamente indisponível.')),
   request('radar_noticias_publicas',{select:'id,titulo,resumo,tribunal,localidade,publicado_em,decisao_url',order:'publicado_em.desc,id.desc',limit:'20'}).then(rows=>{applyNews(rows);newsLoaded=true;$('#newsSync').textContent='Última sincronização com DR Radar: '+stamp()}).catch(()=>{$('#newsSync').textContent=newsLoaded?'Sem conexão · exibindo última sincronização.':'Registros de referência · atualização temporariamente indisponível.'})
  ])}finally{busy=false}
 }

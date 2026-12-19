@@ -32,11 +32,11 @@ digitais e à produção da prova pericial.
 - Pós-graduação em Desenvolvimento Web Full Stack
 - Pós-graduação em Perícia Judicial com ênfase em Crimes Cibernéticos
 
-## Certificações
+## Cursos e certificados — Cisco Networking Academy
 
 - Cisco Cybersecurity
 - Cisco Artificial Intelligence
-- CCNA: Introduction to Networks
+- CCNA: Introduction to Networks (curso introdutório)
 
 ## Tecnologias utilizadas no site
 
@@ -46,7 +46,17 @@ digitais e à produção da prova pericial.
 - CSS
 - Vercel
 
+[Currículo Lattes](https://lattes.cnpq.br/6644215389249821)
+
 ## Contato
 
 🌐 Site: https://www.danielrosaperito.com.br  
 🔗 LinkedIn: https://www.linkedin.com/in/daniel-rosa-ti/
+
+## Desenvolvimento e publicação
+
+- Rode `npm ci` e `npm run dev` para desenvolver localmente.
+- Rode `npm run lint` e `npm test` para gerar e verificar as páginas estáticas.
+- O Vite inclui a navegação e o rodapé de `src/partials/` em todas as páginas.
+- Atualize o conjunto de referência em `src/data/coverage.js` e a data da conferência no mapa quando houver novas nomeações. Os totais da página inicial são calculados a partir desse conjunto. Com o Radar configurado, a página também atualiza os totais durante a visita.
+- O formulário monta um rascunho local. O visitante conclui o envio no próprio aplicativo. Ao trocar o e-mail, atualize também o currículo em PDF e a página de privacidade.

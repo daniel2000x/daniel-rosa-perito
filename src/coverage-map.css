@@ -42,7 +42,7 @@
 .geo-viewport #realGeo,
 .geo-scene,
 .geo-canvas,
-.geo-scene-labels {
+#mapLabels {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -55,35 +55,34 @@
   display: block;
 }
 
-.geo-scene-labels {
+#mapLabels {
   pointer-events: none;
+  font: 700 12px var(--mono);
+  text-anchor: middle;
+  dominant-baseline: central;
+  fill: #fff;
+  paint-order: stroke;
+  stroke: #13293b;
+  stroke-linejoin: round;
+  stroke-width: 3px;
 }
-
-.geo-scene-label {
-  position: absolute;
-  top: 0;
-  left: 0;
-  color: #f4fbff;
-  font: 700 clamp(9px, 1vw, 11px) var(--mono);
-  line-height: 1;
-  text-shadow: 0 1px 2px #080f18;
+#mapLabels text {
+  pointer-events: auto;
+  cursor: pointer;
 }
-
-.geo-scene-label[data-status='appointed'] {
-  color: #133b3f;
-  text-shadow: none;
+#mapLabels line {
+  stroke: #c4ecf5;
+  stroke-width: 1px;
 }
-
-.geo-scene-label.current {
-  padding: 4px 6px;
-  border: 1px solid #e6fbff;
-  border-radius: 3px;
-  color: #0d2437;
-  background: #e6fbff;
-  text-shadow: none;
-  z-index: 1;
+#mapLabels [data-status="appointed"] text {
+  fill: #13293b;
+  stroke: #b7ede4;
 }
-
+#mapLabels .current text {
+  fill: #0d2437;
+  stroke: white;
+  stroke-width: 5px;
+}
 .geo-game [data-status='neutral'] {
   --geo-status: var(--geo-neutral);
 }
@@ -114,11 +113,6 @@
   fill: color-mix(in srgb, var(--geo-status) 70%, white);
   stroke: #f0ffff;
   stroke-width: 3;
-}
-
-.geo-game [data-status='appointed'] > .geo-uf {
-  fill: #133b3f;
-  stroke: #bee7df;
 }
 
 .geo-game .geo-list {

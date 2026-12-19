@@ -41,19 +41,16 @@
     <link rel="stylesheet" href="/src/service-page.css" />
   </head>
   <body data-contact-area="sistemas-e-softwares">
-    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-    <header class="site-header">
-      <div class="wrap header-inner">
-        <a class="brand" href="/" aria-label="Daniel Rosa, página inicial"><strong>DR<span>.</span></strong> <span>Daniel Rosa <small>Perícia digital</small></span></a>
-        <a href="/#explorar-pericia">Outras especialidades</a>
-      </div>
-    </header>
+    <!-- header -->
     <main id="conteudo" tabindex="-1">
-      <div class="service-intro">
+      <div class="service-intro dark">
         <div class="wrap reading-width">
+          <nav class="breadcrumb" aria-label="Caminho da página">
+            <a href="/">Início</a> / <a href="/#explorar-pericia">Áreas de exame</a> / <span aria-current="page">Sistemas e softwares</span>
+          </nav>
           <h1>Perícia em sistemas e softwares</h1>
           <p>Exame do funcionamento de uma aplicação ou ambiente computacional em relação a fatos e requisitos técnicos delimitados.</p>
-          <a class="contact-button" href="#contato">Contato profissional</a>
+          <a class="action primary" href="#contato">Contato profissional</a>
         </div>
       </div>
       <div class="wrap reading-width service-content">
@@ -65,24 +62,43 @@
           <h2>O que pode ser examinado</h2>
           <p>Podem ser examinados a versão da aplicação, o ambiente documentado, configurações pertinentes, registros e resultados de verificações autorizadas. A análise distingue o comportamento observado das hipóteses sobre sua causa.</p>
         </section>
+        <section class="examples">
+          <small>Situações hipotéticas</small>
+          <h2>Exemplos de demandas</h2>
+          <ul>
+            <li>Um sistema de faturamento aplicou dois descontos ao mesmo pedido. A regra em vigor previa essa combinação ou houve repetição no processamento?</li>
+            <li>Um contratante afirma que o sistema entregue não exportava os relatórios previstos. A versão entregue e as permissões atribuídas ao usuário permitem reproduzir a operação?</li>
+          </ul>
+        </section>
+        <section class="faq">
+          <h2>Perguntas frequentes</h2>
+          <details>
+            <summary>O sistema atual serve para avaliar uma falha antiga?</summary>
+            <p>A comparação depende das versões, das configurações e das mudanças implantadas desde o fato. Testar só a versão atual pode levar a conclusões que não se aplicam ao período discutido.</p>
+          </details>
+          <details>
+            <summary>É preciso fornecer o código-fonte completo?</summary>
+            <p>Os requisitos, registros e testes funcionais podem esclarecer a questão. Se o exame depender de uma rotina interna, o acesso pode ser delimitado ao trecho relevante e às condições de sigilo.</p>
+          </details>
+          <details>
+            <summary>Como demonstrar que o erro se repete?</summary>
+            <p>O laudo pode registrar a versão, as entradas, a sequência de ações, o resultado esperado e o observado em ambiente controlado. Também deve indicar as diferenças em relação ao ambiente original.</p>
+          </details>
+        </section>
         <section>
           <h2>O que informar no primeiro contato</h2>
           <p>Indique qual função ou comportamento está em questão, em qual período e se a versão ou a documentação do ambiente foi preservada.</p>
         </section>
-        <section id="contato">
-          <h2>Contato profissional</h2>
-          <div class="contact-options">
-            <a class="contact-button" data-contact-channel="whatsapp" href="https://wa.me/5579998657281?text=Ol%C3%A1%20Daniel%2C%20entrei%20em%20contato%20atrav%C3%A9s%20do%20seu%20site." target="_blank" rel="noopener noreferrer">WhatsApp</a>
-            <a class="contact-button secondary" data-contact-channel="email" href="mailto:danielrosa_1@hotmail.com">E-mail</a>
-          </div>
-        </section>
-        <nav class="related-services" aria-label="Especialidades relacionadas">
-          <a href="/pericia/logs-e-registros-de-sistemas">Perícia em logs e registros de sistemas</a>
-          <a href="/pericia/bancos-de-dados-e-registros">Perícia em bancos de dados e registros</a>
+        <!-- service-contact -->
+        <nav class="related-services" aria-labelledby="related-title">
+          <h2 id="related-title">Veja também</h2>
+          <a href="/pericia/bancos-de-dados-e-registros">Bancos de dados e registros →</a>
+          <a href="/pericia/logs-e-registros-de-sistemas">Logs e registros de sistemas →</a>
+          <a href="/pericia/quesitos-e-laudo-pericial">Quesitos e laudo pericial →</a>
         </nav>
       </div>
     </main>
-    <footer class="site-footer"><div class="wrap"><a href="/">Daniel Rosa · Perito Judicial em TI</a></div></footer>
-    <script type="module" src="/src/contact-analytics.js"></script>
+    <!-- footer -->
+    <script type="module" src="/src/navigation.js"></script>
   </body>
 </html>

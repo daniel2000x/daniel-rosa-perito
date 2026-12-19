@@ -9,7 +9,7 @@ const mapWidth = 10
 const activeTint = new Color('#ccf9ff')
 const strokeColor = '#83adbf'
 
-export function createBrazilMap3D(host, geography, { canvas, context, stateNames, selectState, onContextLost }) {
+export function createBrazilMap3D(host, geography, { canvas, context, stateNames, selectState, renderLabels, onContextLost }) {
   const scene = new Scene()
   const camera = new OrthographicCamera()
   camera.position.set(-0.45, 12, 7.8)
@@ -19,9 +19,6 @@ export function createBrazilMap3D(host, geography, { canvas, context, stateNames
   canvas.className = 'geo-canvas'
   host.append(canvas)
 
-  const labels = document.createElement('div')
-  labels.className = 'geo-scene-labels'
-  host.append(labels)
   const unit = mapWidth / geography.width
   const mapHeight = geography.height * unit
   const framePoint = new Vector3()
@@ -73,13 +70,8 @@ export function createBrazilMap3D(host, geography, { canvas, context, stateNames
     scene.add(group)
     targets.push(mesh)
 
-    const tag = document.createElement('span')
-    tag.className = 'geo-scene-label'
-    tag.textContent = uf
-    tag.dataset.uf = uf
-    labels.append(tag)
     const [x, y] = toMapSpace(label)
-    states.set(uf, { group, top, side, border, tag, x, y, status: 'neutral', lift: 0 })
+    states.set(uf, { group, top, side, border, x, y, status: 'neutral', lift: 0 })
   }
 
   function invalidate() {
@@ -89,29 +81,21 @@ export function createBrazilMap3D(host, geography, { canvas, context, stateNames
   function render() {
     frame = null
     renderer.render(scene, camera)
-    const occupied = []
-    const order = new Set([current, hovered, ...states.keys()])
-    for (const uf of order) {
-      const state = states.get(uf)
-      if (!state) continue
+    const positions = {}
+    for (const [uf, state] of states) {
       framePoint.set(state.x, state.group.position.y + depth, -state.y).project(camera)
-      const x = (framePoint.x + 1) * width / 2
-      const y = (1 - framePoint.y) * height / 2
-      const visible = !occupied.some(([px, py]) => Math.abs(px - x) < 20 && Math.abs(py - y) < 13)
-      state.tag.hidden = !visible
-      if (!visible) continue
-      state.tag.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%)`
-      occupied.push([x, y])
+      positions[uf] = [(framePoint.x + 1) * width / 2, (1 - framePoint.y) * height / 2]
     }
+    renderLabels(positions)
   }
 
   function resize() {
     width = Math.max(host.clientWidth, 1)
     height = Math.max(host.clientHeight, 1)
     const aspect = width / height
-    const halfHeight = Math.max(mapHeight * 0.45 + 0.35, (mapWidth / 2 + 0.33) / aspect)
-    camera.left = -halfHeight * aspect
-    camera.right = halfHeight * aspect
+    const halfHeight = Math.max(mapHeight * 0.45 + 0.35, (mapWidth / 2 + 1.05) / aspect)
+    camera.left = -halfHeight * aspect + 0.55
+    camera.right = halfHeight * aspect + 0.55
     camera.top = halfHeight
     camera.bottom = -halfHeight
     camera.updateProjectionMatrix()
@@ -126,8 +110,6 @@ export function createBrazilMap3D(host, geography, { canvas, context, stateNames
       state.top.color.copy(palette[state.status]).lerp(activeTint, selected ? 0.34 : highlight ? 0.15 : 0)
       state.side.color.copy(state.top.color).multiplyScalar(0.46)
       state.border.color.set(selected ? '#f0ffff' : strokeColor)
-      state.tag.dataset.status = state.status
-      state.tag.classList.toggle('current', selected)
 
       const lift = selected ? 0.48 : highlight ? 0.12 : 0
       if (state.lift === lift && !reducedMotion.matches) continue

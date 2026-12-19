@@ -41,19 +41,16 @@
     <link rel="stylesheet" href="/src/service-page.css" />
   </head>
   <body data-contact-area="assistencia-tecnica">
-    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-    <header class="site-header">
-      <div class="wrap header-inner">
-        <a class="brand" href="/" aria-label="Daniel Rosa, página inicial"><strong>DR<span>.</span></strong> <span>Daniel Rosa <small>Perícia digital</small></span></a>
-        <a href="/#explorar-pericia">Outras especialidades</a>
-      </div>
-    </header>
+    <!-- header -->
     <main id="conteudo" tabindex="-1">
-      <div class="service-intro">
+      <div class="service-intro dark">
         <div class="wrap reading-width">
+          <nav class="breadcrumb" aria-label="Caminho da página">
+            <a href="/">Início</a> / <a href="/#como-atuo">Como atuo</a> / <span aria-current="page">Assistência técnica pericial</span>
+          </nav>
           <h1>Assistência técnica pericial em TI</h1>
           <p>Apoio a uma parte e à sua equipe jurídica para delimitar questões técnicas, acompanhar a perícia e compreender as conclusões do laudo.</p>
-          <a class="contact-button" href="#contato">Contato profissional</a>
+          <a class="action primary" href="#contato">Contato profissional</a>
         </div>
       </div>
       <div class="wrap reading-width service-content">
@@ -65,21 +62,43 @@
           <h2>Durante e depois da análise</h2>
           <p>Acompanhamento dos atos periciais, quando cabível, e exame dos métodos, evidências e limitações descritos no laudo. Conforme a demanda, o trabalho pode incluir parecer técnico e apoio a pedidos de esclarecimento.</p>
         </section>
+        <section class="examples">
+          <small>Situações hipotéticas</small>
+          <h2>Exemplos de demandas</h2>
+          <ul>
+            <li>Antes da perícia de um contrato eletrônico, o escritório quer delimitar quais registros da plataforma são necessários e quais perguntas podem ser respondidas com eles.</li>
+            <li>Após o laudo, a parte precisa conferir se o exame considerou a versão correta de um arquivo e se a conclusão é compatível com os testes descritos.</li>
+          </ul>
+        </section>
+        <section class="faq">
+          <h2>Perguntas frequentes</h2>
+          <details>
+            <summary>Quando vale consultar um assistente técnico?</summary>
+            <p>Uma consulta antes da apresentação dos quesitos permite avaliar documentos, fontes e lacunas. Também é possível buscar apoio depois do laudo, conforme o prazo e o material disponível.</p>
+          </details>
+          <details>
+            <summary>Quem escolhe o assistente técnico?</summary>
+            <p>A parte indica o profissional de sua confiança. O perito do juízo é nomeado pelo magistrado e deve agir com imparcialidade. São funções distintas no mesmo processo.</p>
+          </details>
+          <details>
+            <summary>O parecer precisa discordar do laudo?</summary>
+            <p>O parecer pode confirmar pontos bem fundamentados, apontar limites ou demonstrar divergências. O objetivo é explicar quais conclusões encontram apoio nas evidências e no método adotado.</p>
+          </details>
+        </section>
         <section>
           <h2>O que informar no primeiro contato</h2>
           <p>Indique o tema técnico, a etapa do processo e se há prazo em curso. Combine o canal de envio antes de compartilhar documentos, identificadores processuais ou outros dados sigilosos.</p>
         </section>
-        <section id="contato">
-          <h2>Contato profissional</h2>
-          <div class="contact-options">
-            <a class="contact-button" data-contact-channel="whatsapp" href="https://wa.me/5579998657281?text=Ol%C3%A1%20Daniel%2C%20entrei%20em%20contato%20atrav%C3%A9s%20do%20seu%20site." target="_blank" rel="noopener noreferrer">WhatsApp</a>
-            <a class="contact-button secondary" data-contact-channel="email" href="mailto:danielrosa_1@hotmail.com">E-mail</a>
-          </div>
-        </section>
-        <a href="/pericia/assinaturas-eletronicas">Perícia em assinaturas eletrônicas</a>
+        <!-- service-contact -->
+        <nav class="related-services" aria-labelledby="related-title">
+          <h2 id="related-title">Veja também</h2>
+          <a href="/pericia/quesitos-e-laudo-pericial">Quesitos e laudo pericial →</a>
+          <a href="/pericia/evidencias-digitais">Evidências digitais →</a>
+          <a href="/pericia/assinaturas-eletronicas">Assinaturas eletrônicas →</a>
+        </nav>
       </div>
     </main>
-    <footer class="site-footer"><div class="wrap"><a href="/">Daniel Rosa · Perito Judicial em TI</a></div></footer>
-    <script type="module" src="/src/contact-analytics.js"></script>
+    <!-- footer -->
+    <script type="module" src="/src/navigation.js"></script>
   </body>
 </html>

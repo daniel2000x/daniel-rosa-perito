@@ -41,19 +41,16 @@
     <link rel="stylesheet" href="/src/service-page.css" />
   </head>
   <body data-contact-area="logs-e-registros-de-sistemas">
-    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-    <header class="site-header">
-      <div class="wrap header-inner">
-        <a class="brand" href="/" aria-label="Daniel Rosa, página inicial"><strong>DR<span>.</span></strong> <span>Daniel Rosa <small>Perícia digital</small></span></a>
-        <a href="/#explorar-pericia">Outras especialidades</a>
-      </div>
-    </header>
+    <!-- header -->
     <main id="conteudo" tabindex="-1">
-      <div class="service-intro">
+      <div class="service-intro dark">
         <div class="wrap reading-width">
+          <nav class="breadcrumb" aria-label="Caminho da página">
+            <a href="/">Início</a> / <a href="/#explorar-pericia">Áreas de exame</a> / <span aria-current="page">Logs e registros de sistemas</span>
+          </nav>
           <h1>Perícia em logs e registros de sistemas</h1>
           <p>Análise de registros de sistemas para reconstruir eventos e entender o que as fontes disponíveis conseguem demonstrar.</p>
-          <a class="contact-button" href="#contato">Contato profissional</a>
+          <a class="action primary" href="#contato">Contato profissional</a>
         </div>
       </div>
       <div class="wrap reading-width service-content">
@@ -65,24 +62,43 @@
           <h2>O que pode ser examinado</h2>
           <p>A análise pode considerar a origem dos logs, carimbos de tempo, fusos, retenção e correlação entre fontes. A ausência de um registro precisa ser interpretada à luz das configurações e dos limites das fontes disponíveis.</p>
         </section>
+        <section class="examples">
+          <small>Situações hipotéticas</small>
+          <h2>Exemplos de demandas</h2>
+          <ul>
+            <li>Uma transferência aparece no aplicativo às 10h e no servidor às 13h. A diferença corresponde ao fuso horário ou a etapas distintas da operação?</li>
+            <li>Uma autorização aparece no relatório do banco, mas falta no extrato de eventos apresentado. O intervalo exportado e os filtros utilizados abrangem a sessão inteira?</li>
+          </ul>
+        </section>
+        <section class="faq">
+          <h2>Perguntas frequentes</h2>
+          <details>
+            <summary>Quanto tempo os registros ficam disponíveis?</summary>
+            <p>O prazo varia conforme o serviço, a configuração e as regras aplicáveis. Convém delimitar logo o período, o fuso e os sistemas para orientar um pedido de preservação.</p>
+          </details>
+          <details>
+            <summary>Uma linha ausente prova que o evento não ocorreu?</summary>
+            <p>Primeiro é preciso verificar se aquele tipo de evento era registrado, se houve interrupções e se a exportação está completa. Ausências podem ter várias explicações.</p>
+          </details>
+          <details>
+            <summary>Uma planilha dos eventos é suficiente?</summary>
+            <p>Pode ajudar a organizar a cronologia. Para conferir a origem e a completude, são úteis a exportação original, a descrição dos campos e os critérios de seleção dos dados.</p>
+          </details>
+        </section>
         <section>
           <h2>O que informar no primeiro contato</h2>
           <p>Informe o período e os sistemas envolvidos, e diga se os registros originais ainda estão disponíveis. Combine um canal de envio antes de compartilhar logs.</p>
         </section>
-        <section id="contato">
-          <h2>Contato profissional</h2>
-          <div class="contact-options">
-            <a class="contact-button" data-contact-channel="whatsapp" href="https://wa.me/5579998657281?text=Ol%C3%A1%20Daniel%2C%20entrei%20em%20contato%20atrav%C3%A9s%20do%20seu%20site." target="_blank" rel="noopener noreferrer">WhatsApp</a>
-            <a class="contact-button secondary" data-contact-channel="email" href="mailto:danielrosa_1@hotmail.com">E-mail</a>
-          </div>
-        </section>
-        <nav class="related-services" aria-label="Especialidades relacionadas">
-          <a href="/pericia/acessos-e-identificacao-digital">Perícia em acessos e identificação digital</a>
-          <a href="/pericia/ciberseguranca-e-incidentes-digitais">Perícia em cibersegurança e incidentes digitais</a>
+        <!-- service-contact -->
+        <nav class="related-services" aria-labelledby="related-title">
+          <h2 id="related-title">Veja também</h2>
+          <a href="/pericia/acessos-e-identificacao-digital">Acessos e identificação digital →</a>
+          <a href="/pericia/bancos-de-dados-e-registros">Bancos de dados e registros →</a>
+          <a href="/pericia/ciberseguranca-e-incidentes-digitais">Cibersegurança e incidentes digitais →</a>
         </nav>
       </div>
     </main>
-    <footer class="site-footer"><div class="wrap"><a href="/">Daniel Rosa · Perito Judicial em TI</a></div></footer>
-    <script type="module" src="/src/contact-analytics.js"></script>
+    <!-- footer -->
+    <script type="module" src="/src/navigation.js"></script>
   </body>
 </html>

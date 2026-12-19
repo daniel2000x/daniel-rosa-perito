@@ -1,6 +1,7 @@
 import './coverage-map.css'
 import { animateCard } from './card-motion'
-import mapUrl from './data/brasil-ufs.json?url'
+import geography from './data/brasil-ufs.json'
+import { addMapLabel, placeMapLabels } from './map-labels'
 import { initialAppointments, stateNames } from './data/coverage'
 import { estadosSemCadastro } from './data/pericias'
 
@@ -42,7 +43,8 @@ function updateMap() {
       shape.classList.toggle('current', selected)
     }
   }
-  view3D?.update(currentState, statusFor)
+  if (view3D) view3D.update(currentState, statusFor)
+  else positionFlatLabels()
 }
 
 function selectState(uf) {
@@ -102,41 +104,41 @@ function renderPanel() {
   options.hidden = false
 }
 
+function positionFlatLabels() {
+  const transform = flatMap.getCTM()
+  if (!transform || view3D) return
+  const positions = {}
+  for (const [uf, { label }] of Object.entries(geography.states)) {
+    const point = new DOMPoint(...label).matrixTransform(transform)
+    positions[uf] = [point.x, point.y]
+  }
+  placeMapLabels(positions, currentState, statusFor)
+}
+
 function drawFlatMap({ width, height, states }) {
-  flatMap.setAttribute('viewBox', `-16 -16 ${width + 32} ${height + 32}`)
-  for (const [uf, { polygons, label }] of Object.entries(states)) {
+  flatMap.setAttribute('viewBox', `-16 -16 ${width + 122} ${height + 32}`)
+  for (const [uf, { polygons }] of Object.entries(states)) {
     const group = document.createElementNS(svgNamespace, 'g')
     const path = document.createElementNS(svgNamespace, 'path')
     const title = document.createElementNS(svgNamespace, 'title')
-    const text = document.createElementNS(svgNamespace, 'text')
     path.setAttribute('d', polygons.flat().map((ring) => `M${ring.join('L')}Z`).join(' '))
     path.setAttribute('class', 'geo-shape')
     path.setAttribute('fill-rule', 'evenodd')
     title.textContent = stateNames[uf]
     path.append(title)
     path.addEventListener('click', () => selectState(uf))
-    text.setAttribute('class', 'geo-uf')
-    text.setAttribute('x', label[0])
-    text.setAttribute('y', label[1])
-    text.setAttribute('text-anchor', 'middle')
-    text.setAttribute('dominant-baseline', 'central')
-    text.textContent = uf
-    group.append(path, text)
+    addMapLabel(uf, selectState)
+    group.append(path)
     flatMap.append(group)
     stateShapes.set(uf, group)
   }
-  flatMap.removeAttribute('hidden')
+  new ResizeObserver(positionFlatLabels).observe(viewport)
   byId('mapType').textContent = 'Mapa 2D'
   updateMap()
 }
 
-async function loadMap() {
+async function load3D() {
   try {
-    const response = await fetch(mapUrl)
-    if (!response.ok) throw new Error('Malha do IBGE indisponível')
-    const geography = await response.json()
-    drawFlatMap(geography)
-
     const canvas = document.createElement('canvas')
     const context = canvas.getContext('webgl2', { alpha: true, antialias: true })
     if (!context) return
@@ -147,12 +149,14 @@ async function loadMap() {
       context,
       stateNames,
       selectState,
+      renderLabels: positions => placeMapLabels(positions, currentState, statusFor),
       onContextLost() {
         view3D?.dispose()
         view3D = null
         sceneHost.hidden = true
         flatMap.removeAttribute('hidden')
         byId('mapType').textContent = 'Mapa 2D'
+        positionFlatLabels()
       },
     })
     flatMap.setAttribute('hidden', '')
@@ -160,10 +164,8 @@ async function loadMap() {
     updateMap()
   } catch {
     sceneHost.hidden = true
-    if (!stateShapes.size) {
-      viewport.hidden = true
-      byId('mapType').textContent = 'Seleção por sigla'
-    }
+    flatMap.removeAttribute('hidden')
+    positionFlatLabels()
   }
 }
 
@@ -187,14 +189,14 @@ document.addEventListener('dr:map', ({ detail }) => {
 })
 
 renderPanel()
-updateMap()
+drawFlatMap(geography)
 if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return
     observer.disconnect()
-    loadMap()
+    load3D()
   }, { rootMargin: '450px' })
   observer.observe(viewport)
 } else {
-  loadMap()
+  load3D()
 }

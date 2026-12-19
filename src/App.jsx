@@ -9,7 +9,7 @@ import PericiaExplorer from './components/PericiaExplorer'
 import ServicosCarouselControls from './components/ServicosCarouselControls'
 import ComoFuncionaPericia from './components/ComoFuncionaPericia'
 import AssistenteForense from './components/AssistenteForense'
-import RadarNews, { RadarLink } from './components/RadarNews'
+import RadarNews from './components/RadarNews'
 
 import { estadosSemCadastro } from './data/pericias'
 import usePericias from './data/usePericias'
@@ -125,8 +125,6 @@ const maiorNumeroNomeacoes =
 </nav>
 
 <div className="dr-header-actions">
-
-  <RadarLink />
 
   <a
     href="https://wa.me/5579998657281?text=Olá%20Daniel,%20entrei%20em%20contato%20através%20do%20seu%20site."
@@ -278,7 +276,7 @@ const maiorNumeroNomeacoes =
   <p>
     Sua trajetória profissional também inclui experiência em
     Telemática e Processamento de Dados na Marinha do Brasil,
-    além de certificações Cisco em Cibersegurança, Inteligência
+    além de cursos da Cisco Networking Academy em Cibersegurança, Inteligência
     Artificial e CCNA: Introduction to Networks.
   </p>
 
@@ -316,12 +314,12 @@ const maiorNumeroNomeacoes =
   <div className="about-card">
     <span>03</span>
 
-    <h3>Experiência e Certificações</h3>
+    <h3>Experiência e cursos</h3>
 
     <p>
       Experiência em nomeações judiciais em diferentes tribunais,
-      atuação em Telemática e Processamento de Dados e certificações
-      Cisco em Cibersegurança, Inteligência Artificial e redes.
+      atuação em Telemática e Processamento de Dados e cursos da
+      Cisco Networking Academy em Cibersegurança, Inteligência Artificial e redes.
     </p>
   </div>
 

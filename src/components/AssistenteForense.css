@@ -42,3 +42,13 @@
     height: min(520px, calc(100dvh - 24px));
   }
 }
+
+/* Reserve a place in the contact section, including on desktop. */
+#guia-forense .dr-ai { position: static; margin-top: 24px; font-family: var(--sans); }
+#guia-forense .dr-ai-fab { border: 1px solid #6390af; font-size: 14px; }
+#guia-forense .dr-ai-panel { position: fixed; right: 16px; bottom: 16px; z-index: 80; width: min(390px, calc(100vw - 32px)); }
+#guia-forense .dr-ai-note { margin: 0; color: #40526b; font-size: 12px; }
+#guia-forense .dr-ai-heading span { font-size: 12px; }
+#guia-forense .dr-ai-message { color: #233347; font-size: 14px; margin: 0; }
+#guia-forense .dr-ai-user { color: #fff; }
+#guia-forense .dr-ai-form textarea { font-size: 16px; }

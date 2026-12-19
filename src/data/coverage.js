@@ -53,3 +53,10 @@ export const stateNames = {
   SE: 'Sergipe',
   TO: 'Tocantins',
 }
+
+// O HTML inicial e a sincronização do Radar usam a mesma contagem.
+export function coverageTotals(appointments) {
+  const states = Object.values(appointments)
+  const counts = states.flatMap(cities => Object.values(cities))
+  return [counts.reduce((sum, n) => sum + n, 0), counts.length, states.length]
+}

@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import './RadarNews.css'
 
-const radarUrl = 'https://dr-radar-pericial.pages.dev'
-
 const noticiaInicial = {
   id: 'lancamento-radar',
   titulo: 'Lançamento do DR Radar Pericial',
@@ -50,35 +48,6 @@ export function RadarIcon() {
       <circle cx="29" cy="25" r="2" fill="#34d399" />
       <circle cx="20" cy="20" r="2" fill="currentColor" />
     </svg>
-  )
-}
-
-export function RadarLink() {
-  return (
-    <a
-      className="dr-radar-link"
-      href={radarUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      title="DR Radar Pericial — acesso pessoal exclusivo"
-    >
-      <RadarIcon />
-
-      <span>DR Radar</span>
-
-      <svg
-        className="dr-lock-icon"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        aria-hidden="true"
-      >
-        <rect x="5" y="10" width="14"
-          height="11" rx="2" />
-        <path d="M8 10V7a4 4 0 0 1 8 0v3" />
-      </svg>
-    </a>
   )
 }
 
@@ -424,39 +393,6 @@ export default function RadarNews() {
 
         </div>
 
-        <div className="dr-private-banner">
-
-          <div className="dr-private-icon">
-            <RadarIcon />
-          </div>
-
-          <div className="dr-private-content">
-
-            <span className="dr-private-label">
-              TECNOLOGIA DE DESENVOLVIMENTO PRÓPRIO
-            </span>
-
-            <h3>DR Radar Pericial</h3>
-
-            <p>
-              Ambiente de uso pessoal e exclusivo
-              de Daniel Rosa, desenvolvido para
-              monitorar publicações e identificar
-              possíveis nomeações judiciais nos
-              tribunais brasileiros em que possui
-              cadastro pericial.
-            </p>
-
-            <span className="dr-private-status">
-              Acesso administrativo restrito.
-              Não disponível para consultas públicas.
-            </span>
-
-          </div>
-
-          <RadarLink />
-
-        </div>
 
       </div>
 

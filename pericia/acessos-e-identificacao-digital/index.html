@@ -41,19 +41,16 @@
     <link rel="stylesheet" href="/src/service-page.css" />
   </head>
   <body data-contact-area="acessos-e-identificacao-digital">
-    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-    <header class="site-header">
-      <div class="wrap header-inner">
-        <a class="brand" href="/" aria-label="Daniel Rosa, página inicial"><strong>DR<span>.</span></strong> <span>Daniel Rosa <small>Perícia digital</small></span></a>
-        <a href="/#explorar-pericia">Outras especialidades</a>
-      </div>
-    </header>
+    <!-- header -->
     <main id="conteudo" tabindex="-1">
-      <div class="service-intro">
+      <div class="service-intro dark">
         <div class="wrap reading-width">
+          <nav class="breadcrumb" aria-label="Caminho da página">
+            <a href="/">Início</a> / <a href="/#explorar-pericia">Áreas de exame</a> / <span aria-current="page">Acessos e identificação digital</span>
+          </nav>
           <h1>Perícia em acessos e identificação digital</h1>
           <p>Avaliação de registros de acesso para relacionar eventos a contas, sessões ou dispositivos dentro dos limites das fontes disponíveis.</p>
-          <a class="contact-button" href="#contato">Contato profissional</a>
+          <a class="action primary" href="#contato">Contato profissional</a>
         </div>
       </div>
       <div class="wrap reading-width service-content">
@@ -65,24 +62,43 @@
           <h2>O que pode ser examinado</h2>
           <p>Podem ser considerados eventos de login, identificadores de sessão, horários, registros de autenticação e endereços IP. Isoladamente, um IP ou um identificador de conta tem alcance limitado para atribuir uma ação a uma pessoa.</p>
         </section>
+        <section class="examples">
+          <small>Situações hipotéticas</small>
+          <h2>Exemplos de demandas</h2>
+          <ul>
+            <li>Uma compra foi feita depois da troca de aparelho. O histórico de sessões, a confirmação do novo dispositivo e o horário da compra são compatíveis?</li>
+            <li>Uma conta corporativa foi usada fora do expediente. Quais registros distinguem um acesso interativo de uma rotina automática do sistema?</li>
+          </ul>
+        </section>
+        <section class="faq">
+          <h2>Perguntas frequentes</h2>
+          <details>
+            <summary>O endereço IP identifica a pessoa que acessou?</summary>
+            <p>Um IP pode ser compartilhado por vários dispositivos ou assinantes. Data, hora, fuso e, quando aplicável, porta de origem ajudam a interpretar a conexão. A autoria exige outros elementos.</p>
+          </details>
+          <details>
+            <summary>Uma senha correta comprova quem realizou a operação?</summary>
+            <p>O registro de autenticação mostra que o sistema aceitou uma credencial. Para avaliar a operação, é preciso relacionar o acesso à sessão e aos fatores de confirmação efetivamente usados.</p>
+          </details>
+          <details>
+            <summary>A localização por IP indica um endereço exato?</summary>
+            <p>Em geral, ela oferece uma estimativa da rede, que pode apontar para a infraestrutura do provedor. É importante distinguir essa informação de coordenadas obtidas pelo próprio dispositivo.</p>
+          </details>
+        </section>
         <section>
           <h2>O que informar no primeiro contato</h2>
           <p>Indique o serviço envolvido, o período e o tipo de acesso em discussão. Preserve os registros disponíveis e combine o envio antes de compartilhar identificadores ou dados pessoais.</p>
         </section>
-        <section id="contato">
-          <h2>Contato profissional</h2>
-          <div class="contact-options">
-            <a class="contact-button" data-contact-channel="whatsapp" href="https://wa.me/5579998657281?text=Ol%C3%A1%20Daniel%2C%20entrei%20em%20contato%20atrav%C3%A9s%20do%20seu%20site." target="_blank" rel="noopener noreferrer">WhatsApp</a>
-            <a class="contact-button secondary" data-contact-channel="email" href="mailto:danielrosa_1@hotmail.com">E-mail</a>
-          </div>
-        </section>
-        <nav class="related-services" aria-label="Especialidades relacionadas">
-          <a href="/pericia/logs-e-registros-de-sistemas">Perícia em logs e registros de sistemas</a>
-          <a href="/pericia/biometria-facial-e-prova-de-vida">Perícia em biometria facial e prova de vida</a>
+        <!-- service-contact -->
+        <nav class="related-services" aria-labelledby="related-title">
+          <h2 id="related-title">Veja também</h2>
+          <a href="/pericia/logs-e-registros-de-sistemas">Logs e registros de sistemas →</a>
+          <a href="/pericia/biometria-facial-e-prova-de-vida">Biometria facial e prova de vida →</a>
+          <a href="/pericia/ciberseguranca-e-incidentes-digitais">Cibersegurança e incidentes digitais →</a>
         </nav>
       </div>
     </main>
-    <footer class="site-footer"><div class="wrap"><a href="/">Daniel Rosa · Perito Judicial em TI</a></div></footer>
-    <script type="module" src="/src/contact-analytics.js"></script>
+    <!-- footer -->
+    <script type="module" src="/src/navigation.js"></script>
   </body>
 </html>

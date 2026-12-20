@@ -78,6 +78,7 @@ function decisionLink(value) {
 
   try {
     const url = new URL(value)
+    if ([...url.searchParams.keys()].some(key => /^(?:numeroProcesso|numProcesso|tmp\.npro)$/i.test(key))) return null
     if (url.protocol === 'https:' && url.hostname.endsWith('.jus.br')
       && !url.username && !url.password && !url.port) return url
   } catch {
@@ -100,9 +101,18 @@ function setNewsLink(card, news) {
   link.target = '_blank'
   link.rel = 'noopener noreferrer'
   const consultation = href.hostname === 'comunica.pje.jus.br' && href.pathname === '/consulta'
-  link.textContent = consultation ? 'Consultar processo no Diário da Justiça' : 'Ver teor da decisão'
+  link.textContent = consultation ? 'Consultar publicações oficiais' : 'Ver teor da decisão'
   link.setAttribute('aria-label', link.textContent + ' — ' + card.querySelector('h3').textContent + ' (abre em nova aba)')
   footer.append(link)
+}
+
+function publicNewsText(value) {
+  return value
+    .replace(/\b(?:no\s+)?processo\s+(?:n[º°o.]?\s*)?\d{7}-\d{2}\.\d{4}\.\d\.\d{2}\.\d{4}\b/gi, '')
+    .replace(/\b\d{7}-\d{2}\.\d{4}\.\d\.\d{2}\.\d{4}\b|\b\d{20}\b/g, '')
+    .replace(/\s+[—–-]\s*$/g, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim()
 }
 
 function applyNews(rows){
@@ -126,7 +136,7 @@ function applyNews(rows){
  const cards=good.map((n,i)=>{
    const el=cardTemplate.cloneNode(true);el.setAttribute('aria-label','Atualização '+(i+1)+' de '+good.length)
    const spans=el.querySelectorAll('.radar-card-top span');spans[0].textContent=meta(n);spans[1].textContent=num(i)
-   el.querySelector('h3').textContent=n.titulo;el.querySelector('p').textContent=n.resumo;el.querySelector('.radar-card-bottom span').textContent=n.localidade||'Atualização profissional'
+   el.querySelector('h3').textContent=publicNewsText(n.titulo);el.querySelector('p').textContent=publicNewsText(n.resumo);el.querySelector('.radar-card-bottom span').textContent=n.localidade||'Atualização profissional'
    setNewsLink(el,n)
    return el
  })

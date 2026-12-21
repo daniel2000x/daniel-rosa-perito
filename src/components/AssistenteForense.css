@@ -49,6 +49,9 @@
 #guia-forense .dr-ai-panel { position: fixed; right: 16px; bottom: 16px; z-index: 80; width: min(390px, calc(100vw - 32px)); }
 #guia-forense .dr-ai-note { margin: 0; color: #40526b; font-size: 12px; }
 #guia-forense .dr-ai-heading span { font-size: 12px; }
+#guia-forense .dr-ai-close { min-width: 44px; min-height: 44px; font-size: 22px; }
+#guia-forense .dr-ai-header { padding-block: 10px; }
+#guia-forense .dr-ai-messages { overscroll-behavior: contain; }
 #guia-forense .dr-ai-message { color: #233347; font-size: 14px; margin: 0; }
 #guia-forense .dr-ai-user { color: #fff; }
 #guia-forense .dr-ai-form textarea { font-size: 16px; }

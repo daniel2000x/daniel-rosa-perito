@@ -134,9 +134,26 @@ export default function AssistenteForense() {
   const [pergunta, setPergunta] = useState('')
   const fim = useRef(null)
   const campo = useRef(null)
+  const gatilho = useRef(null)
+  const fechar = useRef(null)
+
+  function fecharGuia() {
+    setAberto(false)
+    gatilho.current?.focus({ preventScroll: true })
+  }
 
   useEffect(() => {
-    if (aberto) {
+    if (!aberto) return
+    fechar.current?.focus({ preventScroll: true })
+    function aoTeclar(evento) {
+      if (evento.key === 'Escape') fecharGuia()
+    }
+    document.addEventListener('keydown', aoTeclar)
+    return () => document.removeEventListener('keydown', aoTeclar)
+  }, [aberto])
+
+  useEffect(() => {
+    if (aberto && mensagens.length > 1) {
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       fim.current?.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth', block: 'end' })
     }
@@ -164,7 +181,7 @@ export default function AssistenteForense() {
               <strong>Guia Forense Interativo</strong>
               <span>Perícia Digital • Daniel Rosa</span>
             </div>
-            <button type="button" className="dr-ai-close" aria-label="Fechar chat" onClick={() => setAberto(false)}>×</button>
+            <button ref={fechar} type="button" className="dr-ai-close" aria-label="Fechar guia" onClick={fecharGuia}>×</button>
           </header>
           <div className="dr-ai-messages" role="log" aria-live="polite" aria-relevant="additions text">
             {mensagens.map((mensagem, indice) => (
@@ -206,6 +223,7 @@ export default function AssistenteForense() {
       )}
       <button
         type="button"
+        ref={gatilho}
         className="dr-ai-fab"
         aria-label={aberto ? 'Fechar guia de perícia digital' : 'Abrir guia de perícia digital'}
         aria-expanded={aberto}

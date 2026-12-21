@@ -6,6 +6,7 @@ import AssistenteForense from './components/AssistenteForense.jsx'
 import './coverage-map.js'
 import './experience-v3.js'
 import './experience-motion.js'
+import './home.css'
 createRoot(document.getElementById('root')).render(
   <StrictMode><AssistenteForense /></StrictMode>,
 )

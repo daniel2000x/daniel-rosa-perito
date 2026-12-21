@@ -51,3 +51,33 @@ test('a navegação pública inclui contato, Lattes e privacidade em todas as p�
   assert.match(read('404.html'), /noindex/)
   assert.ok(read('curriculo-daniel-rosa.pdf').startsWith('%PDF-'))
 })
+
+test('a abertura orienta os dois públicos e os exemplos levam a serviços existentes', () => {
+  const hero = home.split('id="inicio"')[1].split('</section>')[0]
+  assert.match(hero, /href="#contato" data-topic="assistencia-tecnica"/)
+  assert.match(hero, /href="#sobre">Ver currículo e nomeações/)
+  assert.match(hero, /href="#explorar-pericia"/)
+  assert.ok(home.indexOf('id="como-atuo"') < home.indexOf('id="sobre"'))
+  const examples = home.split('id="duvidas"')[1].split('</section>')[0]
+  const links = [...examples.matchAll(/href="\/pericia\/([^"]+)"/g)].map(match => match[1])
+  assert.deepEqual(links, ['assinaturas-eletronicas', 'biometria-facial-e-prova-de-vida', 'assistencia-tecnica'])
+  assert.ok(links.every(slug => services.includes(slug)))
+})
+
+test('o contato preserva a área pública das 14 páginas e um único e-mail', () => {
+  const topics = home.split('class="service-links"')[1].split('</details>')[0]
+  const slugs = [...topics.matchAll(/href="\/pericia\/([^"]+)"/g)].map(match => match[1])
+  for (const slug of services) {
+    const html = read('pericia/' + slug + '/index.html')
+    assert.ok(html.includes('data-contact-area="' + slug + '"'), slug)
+    assert.equal(html.split('href="/?area=' + slug + '#contato"').length - 1, 3, slug)
+    assert.ok(slugs.includes(slug) || home.includes('<option value="' + slug + '">'), slug)
+  }
+  const email = home.match(/"email": "mailto:([^"]+)"/)[1]
+  for (const path of pages) {
+    const html = read(path)
+    assert.doesNotMatch(html, /{{[^}]+}}/, path)
+    assert.ok(html.includes('href="mailto:' + email + '"'), path)
+    for (const [, address] of html.matchAll(/href="mailto:([^"]+)"/g)) assert.equal(address, email, path)
+  }
+})

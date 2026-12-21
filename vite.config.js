@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { coverageTotals, initialAppointments } from './src/data/coverage.js'
 
+const homeFile = fileURLToPath(new URL('./index.html', import.meta.url))
 const specialtiesDirectory = new URL('./pericia/', import.meta.url)
 const specialties = Object.fromEntries(
   readdirSync(specialtiesDirectory, { withFileTypes: true })
@@ -15,6 +16,7 @@ const specialties = Object.fromEntries(
 )
 
 const [appointments, localities, states] = coverageTotals(initialAppointments)
+const contactEmail = 'danielrosa_1@hotmail.com'
 const stats = { appointments, localities, states }
 const partials = ['header', 'footer', 'service-contact'].map(name => [
   `<!-- ${name} -->`, fileURLToPath(new URL(`./src/partials/${name}.html`, import.meta.url)),
@@ -57,11 +59,17 @@ export default defineConfig({
       configurePreviewServer: localRoutes,
       transformIndexHtml: {
         order: 'pre',
-        handler(html) {
+        handler(html, { filename }) {
+          const area = Object.keys(specialties).find(slug => specialties[slug] === filename)
+          let contactPath = filename === homeFile ? '#contato' : '/#contato'
+          if (area) contactPath = `/?area=${area}#contato`
           for (const [marker, file] of partials) {
             if (html.includes(marker)) html = html.replace(marker, readFileSync(file, 'utf8'))
           }
-          return html.replace(/{{(appointments|localities|states)}}/g, (_, name) => stats[name])
+          return html
+            .replaceAll('{{contactEmail}}', contactEmail)
+            .replaceAll('{{contactPath}}', contactPath)
+            .replace(/{{(appointments|localities|states)}}/g, (_, name) => stats[name])
         },
       },
     },
@@ -70,7 +78,7 @@ export default defineConfig({
     cssTarget: 'safari15',
     rolldownOptions: {
       input: {
-        main: fileURLToPath(new URL('./index.html', import.meta.url)),
+        main: homeFile,
         privacidade: fileURLToPath(new URL('./privacidade.html', import.meta.url)),
         notFound: fileURLToPath(new URL('./404.html', import.meta.url)),
         ...specialties,

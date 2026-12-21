@@ -49,6 +49,7 @@ function selectArea(index) {
   $('#labId').textContent = 'ANÁLISE / ' + String(index + 1).padStart(2, '0')
   labTitle.textContent = link.textContent.trim()
   labDetails.href = link.href
+  $('#labContact').dataset.topic = slug
   labDescription.textContent = description
   labTags.replaceChildren(...tags.split('|').map(tag => {
     const label = document.createElement('span')

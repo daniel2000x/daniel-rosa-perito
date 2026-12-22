@@ -16,6 +16,15 @@ test('o HTML inicial contém os totais do mapa nos dois locais', () => {
   assert.doesNotMatch(home.split('id="radarTrack"')[1], /aprovação no mestrado/i)
 })
 
+test('a seção dos TRTs oferece o resumo em PDF e a consulta pública do AJ-JT', () => {
+  const section = home.split('id="trts"')[1].split('</section>')[0]
+  const pdf = 'cadastros-trts-daniel-rosa.pdf'
+  assert.ok(section.includes('href="/' + pdf + '"'))
+  assert.ok(read(pdf).startsWith('%PDF-'))
+  assert.ok(section.includes('href="https://aj.sigeo.jt.jus.br/aj2/internetaberto/profissionais.jsf"'))
+  assert.doesNotMatch(section, /href="#contato"|data-topic=/)
+})
+
 test('as 12 áreas têm páginas próprias e as duas funções ficam em Como atuo', () => {
   const data = JSON.parse(home.split('<script type="application/ld+json">')[1].split('</script>')[0])
   const areas = data['@graph'].find(item => item['@type'] === 'ItemList').itemListElement
